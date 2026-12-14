@@ -7,7 +7,7 @@
   --accent: #204dcb;
   color-scheme: light;
 }
-.dark {
+[data-theme="dark"] {
   --paper: #15171c;
   --ink: #f3f4f7;
   --text: #c6cbd4;
@@ -111,6 +111,23 @@ h1 img {
   max-width: 640px;
   text-wrap: balance;
 }
+/* 轻量标签补充身份描述，避免增加新的卡片层级。 */
+.focus-points {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px auto 13px;
+}
+.focus-points span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.5;
+  background: color-mix(in srgb, var(--paper) 86%, var(--accent));
+}
 nav {
   justify-content: center;
   flex-wrap: wrap;
@@ -145,6 +162,7 @@ i {
   flex-direction: column;
   padding-right: 28px;
   gap: 8px;
+  min-width: 0;
 }
 .row + .row {
   border-left: 1px solid var(--line);
@@ -225,6 +243,12 @@ footer {
   font-size: 14px;
   color: var(--sub);
 }
+/* 仅在用户未减少动态效果时平滑过渡主题颜色。 */
+@media (prefers-reduced-motion: no-preference) {
+  body, a, button, .focus-points span {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  }
+}
 @media (max-width: 720px) {
   body {
     padding: 0 18px;
@@ -254,6 +278,9 @@ footer {
   }
   .role {
     font-size: 16px;
+  }
+  .focus-points {
+    margin-top: 12px;
   }
   .role span {
     display: none;

@@ -7,16 +7,25 @@
       name="description"
       content="ease2K 的个人网站，主攻 Java 后端开发，展示全栈项目与竞赛经历。"
     />
+    <meta name="theme-color" content="#ffffff" />
     <title>ease2K · AI 全栈开发者</title>
     <link rel="icon" href="./assets/ease2k-logo.png" />
-    <link rel="stylesheet" href="./style.css?v=2" />
+    <link rel="stylesheet" href="./style.css?v=3" />
+    <!-- 在样式加载前确定主题，减少首屏颜色闪变。 -->
+    <script>
+      try {
+        const saved = localStorage.getItem("theme");
+        const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch {}
+    </script>
   </head>
   <body id="top">
     <!-- 中英文页共用技术徽章和主题设置。 -->
     <header>
       <img alt="ease2K" src="./assets/ease2k-logo.png" /><b>ease2K</b
       ><a id="language" href="./" hreflang="en">English</a
-      ><button id="theme" aria-label="切换深浅色">
+      ><button id="theme" aria-label="跟随系统主题" aria-pressed="false">
         <svg
           width="19"
           height="19"
@@ -33,6 +42,10 @@
       <h1><img src="./assets/header.svg" alt="Hi, I’m ease2K" /></h1>
       <div class="intro" id="about">
         <div class="role"><b>AI 全栈开发者</b><span>·</span>曾是算法竞赛选手</div>
+        <!-- 用简短标签突出当前关注方向。 -->
+        <div class="focus-points" aria-label="关注方向">
+          <span>Java 后端</span><span>React 前端</span><span>算法竞赛</span>
+        </div>
         <p>
           我在华中农业大学读计算机科学与技术，主攻 Java 后端开发。<br />我曾用 C++ 参加 ICPC 和
           CCPC，现在做全栈项目，也在博客里分享开发心得。
