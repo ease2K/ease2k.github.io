@@ -1,175 +1,230 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ease2K 的个人网站，主攻 Java 后端开发，展示全栈项目与竞赛经历。">
-  <title>ease2K · AI 全栈开发者</title>
-  <link rel="icon" href="./assets/avatar.jpg">
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-  <a class="skip" href="#main">跳到正文</a>
-  <header class="bar shell">
-    <a class="brand" href="./zh.html"><img src="./assets/ease2k-logo.png" width="38" height="38" alt="">ease2K</a>
-    <nav aria-label="站点导航">
-      <a href="#projects">项目</a>
-      <a href="#contests">竞赛</a>
-      <a href="#contact">联系</a>
-      <a class="language" href="./" hreflang="en">English</a>
-    </nav>
-  </header>
-  <main class="shell" id="main">
-    <div class="hero">
-      <img class="sky" src="./assets/header.svg" alt="" width="1080" height="240">
-      <div class="identity">
-        <h1>AI 全栈开发者</h1>
-        <p>我做 Web 全栈开发，主攻 Java 后端。</p>
-        <div class="links">
-          <a class="primary" href="#projects">查看项目</a>
-          <a href="https://github.com/ease2K" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="https://eas1ng-ease2k.cn/" target="_blank" rel="noopener noreferrer">个人博客 ↗</a>
-        </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="ease2K 的个人网站，主攻 Java 后端开发，展示全栈项目与竞赛经历。"
+    />
+    <title>ease2K · AI 全栈开发者</title>
+    <link rel="icon" href="./assets/ease2k-logo.png" />
+    <link rel="stylesheet" href="./style.css?v=2" />
+  </head>
+  <body id="top">
+    <!-- 中英文页共用技术徽章和主题设置。 -->
+    <header>
+      <img alt="ease2K" src="./assets/ease2k-logo.png" /><b>ease2K</b
+      ><a id="language" href="./" hreflang="en">English</a
+      ><button id="theme" aria-label="切换深浅色">
+        <svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        >
+          <path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z" />
+        </svg>
+      </button>
+    </header>
+    <main id="main">
+      <h1><img src="./assets/header.svg" alt="Hi, I’m ease2K" /></h1>
+      <div class="intro" id="about">
+        <div class="role"><b>AI 全栈开发者</b><span>·</span>曾是算法竞赛选手</div>
+        <p>
+          我在华中农业大学读计算机科学与技术，主攻 Java 后端开发。<br />我曾用 C++ 参加 ICPC 和
+          CCPC，现在做全栈项目，也在博客里分享开发心得。
+        </p>
+        <nav id="contact">
+          <a href="https://github.com/ease2K" target="_blank" rel="noopener noreferrer"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+          <a href="https://eas1ng-ease2k.cn/" target="_blank" rel="noopener noreferrer"
+            >个人博客 <span aria-hidden="true">↗</span></a
+          >
+          <a href="mailto:eas1ng@outlook.com">Mail</a>
+        </nav>
       </div>
-    </div>
-    <h2 id="about">关于我</h2>
-<ul>
-<li>我在华中农业大学读<strong>计算机科学与技术</strong>，目前主攻 <strong>Java 后端开发</strong>。</li>
-<li>我用 Spring Boot 和 MyBatis 开发接口，用 React、Vue 和 TypeScript 写前端。</li>
-<li>我用 Codex 比较实现方案、排查问题并编写测试。</li>
-<li>我曾用 C++ 参加 ICPC 和 CCPC，现在也在个人博客里记录项目实践。</li>
-<li>📍 常驻武汉和天津。</li>
-</ul>
-<h2 id="projects">精选项目</h2>
-<table>
-<tr>
-<td width="50%" valign="top">
-<h3><a target="_blank" rel="noopener noreferrer" href="https://github.com/ease2K/ease2k-blog-springboot-public">ease2k Blog</a></h3>
-<p>我把博客后端从 Node.js 迁到 Spring Boot，保留了 React 前端。新版支持 Markdown 草稿、全文搜索和 RSS 订阅。</p>
-<code>Spring Boot</code> <code>PostgreSQL</code> <code>React</code>
-</td>
-<td width="50%" valign="top">
-<h3><a target="_blank" rel="noopener noreferrer" href="https://github.com/ease2K/ease2k-Takeout-public">ease2k-Takeout</a></h3>
-<p>顾客在 H5 下单时，后端锁定购物车条目，防止重复下单。模拟支付事务提交后，商家在 React 工作台实时收到来单提醒。</p>
-<code>Spring Boot</code> <code>MySQL</code> <code>WebSocket</code>
-</td>
-</tr>
-</table>
-<p>想看迁移前的实现，可以对照阅读 <a target="_blank" rel="noopener noreferrer" href="https://github.com/ease2K/ease2k-blog-public">ease2k Blog · Node.js</a>。</p>
-<h2 id="contests">算法竞赛</h2>
-<table>
-<thead>
-<tr>
-<th>赛事</th>
-<th>奖项</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2026 年 CCPC 中国大学生程序设计竞赛全国邀请赛（秦皇岛）</td>
-<td>🥈 <strong>银奖</strong></td>
-</tr>
-<tr>
-<td>2026 年辽宁省大学生程序设计竞赛暨 ICPC 国际大学生程序设计竞赛（辽宁省赛）</td>
-<td>🥉 <strong>铜奖</strong><br>⚡ <strong>最快解题奖</strong></td>
-</tr>
-</tbody>
-</table>
-<details>
-<summary>其他 5 项获奖记录与 4 次参赛经历</summary>
-<table>
-<thead>
-<tr>
-<th>赛事</th>
-<th>奖项</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2026 年中国高校计算机大赛—团体程序设计天梯赛（湖北省“华山论剑”组）</td>
-<td>团队三等奖（华农二队）</td>
-</tr>
-<tr>
-<td>2026 年第九届牛客暑期多校训练营</td>
-<td>三等奖</td>
-</tr>
-<tr>
-<td>2026 年第九届牛客寒假算法基础集训营</td>
-<td>二等奖</td>
-</tr>
-<tr>
-<td>华中农业大学第十五届程序设计竞赛（2026）</td>
-<td>三等奖</td>
-</tr>
-<tr>
-<td>华中农业大学第十五届程序设计竞赛新生赛（2025）</td>
-<td>二等奖</td>
-</tr>
-</tbody>
-</table>
-<h3>其他参赛经历</h3>
-<ul>
-<li>2026 年 ICPC 国际大学生程序设计竞赛全国邀请赛（沈阳） · <strong>185th</strong></li>
-<li>第 51 届 ICPC 国际大学生程序设计竞赛亚洲区域赛（西安） · <strong>310th</strong></li>
-<li>第 51 届 ICPC 国际大学生程序设计竞赛亚洲区域赛（沈阳） · <strong>291st</strong></li>
-<li>第 12 届 CCPC 中国大学生程序设计竞赛（厦门） · <strong>187th</strong></li>
-</ul>
-</details>
-<h2 id="stack">技术栈</h2>
-<table>
-<!-- 两种语言共用本地徽章，按技术类别对齐。 -->
-<tbody>
-<tr>
-<td valign="middle"><strong>语言</strong></td>
-<td>
-<img src="./assets/tech/java.svg" width="96" height="26" alt="Java">
-<img src="./assets/tech/cplusplus.svg" width="96" height="26" alt="C++">
-<img src="./assets/tech/typescript.svg" width="96" height="26" alt="TypeScript">
-<img src="./assets/tech/javascript.svg" width="96" height="26" alt="JavaScript">
-</td>
-</tr>
-<tr>
-<td valign="middle"><strong>后端框架</strong></td>
-<td>
-<img src="./assets/tech/springboot.svg" width="96" height="26" alt="Spring Boot">
-<img src="./assets/tech/mybatis.svg" width="96" height="26" alt="MyBatis">
-</td>
-</tr>
-<tr>
-<td valign="middle"><strong>数据库与缓存</strong></td>
-<td>
-<img src="./assets/tech/mysql.svg" width="96" height="26" alt="MySQL">
-<img src="./assets/tech/postgresql.svg" width="96" height="26" alt="PostgreSQL">
-<img src="./assets/tech/redis.svg" width="96" height="26" alt="Redis">
-<img src="./assets/tech/sqlite.svg" width="96" height="26" alt="SQLite">
-</td>
-</tr>
-<tr>
-<td valign="middle"><strong>前端开发</strong></td>
-<td>
-<img src="./assets/tech/html.svg" width="96" height="26" alt="HTML">
-<img src="./assets/tech/css.svg" width="96" height="26" alt="CSS">
-<img src="./assets/tech/react.svg" width="96" height="26" alt="React">
-<img src="./assets/tech/vuedotjs.svg" width="96" height="26" alt="Vue.js">
-<img src="./assets/tech/vite.svg" width="96" height="26" alt="Vite">
-<img src="./assets/tech/uni-app.svg" width="96" height="26" alt="uni-app">
-</td>
-</tr>
-<tr>
-<td valign="middle"><strong>开发工具</strong></td>
-<td>
-<img src="./assets/tech/git.svg" width="96" height="26" alt="Git">
-<img src="./assets/tech/apachemaven.svg" width="96" height="26" alt="Maven">
-<img src="./assets/tech/nginx.svg" width="96" height="26" alt="Nginx">
-<img src="./assets/tech/codex.svg" width="96" height="26" alt="Codex">
-</td>
-</tr>
-</tbody>
-</table>
-
-    <h2 id="contact">联系方式</h2>
-    <p><a href="mailto:eas1ng@outlook.com">eas1ng@outlook.com</a></p>
-  </main>
-  <footer class="shell">中国 · 武汉与天津</footer>
-</body>
+      <section class="projects" id="projects">
+        <h2><i aria-hidden="true">&lt;/&gt;</i>精选项目</h2>
+        <div class="pair">
+          <div class="row">
+            <h3>
+              <a
+                href="https://github.com/ease2K/ease2k-blog-springboot-public"
+                target="_blank"
+                rel="noopener noreferrer"
+                >ease2k Blog <span aria-hidden="true">↗</span></a
+              >
+            </h3>
+            <div>
+              我把博客后端从 Node.js 迁到 Spring Boot，保留了 React 前端。博客支持 Markdown
+              草稿、全文搜索和 RSS 订阅。
+              <small
+                >Spring Boot · PostgreSQL · React ·
+                <a
+                  href="https://github.com/ease2K/ease2k-blog-public"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Node.js 旧版 <span aria-hidden="true">↗</span></a
+                ></small
+              >
+            </div>
+          </div>
+          <div class="row">
+            <h3>
+              <a
+                href="https://github.com/ease2K/ease2k-Takeout-public"
+                target="_blank"
+                rel="noopener noreferrer"
+                >ease2k Takeout <span aria-hidden="true">↗</span></a
+              >
+            </h3>
+            <div>
+              顾客可在手机网页上下单，商家通过 React
+              工作台实时接收来单提醒、处理订单并更新配送进度。
+              <small>Spring Boot · MySQL · Redis · WebSocket</small>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="stack">
+        <h2><i aria-hidden="true">⌘</i>技术栈</h2>
+        <div class="skills">
+          <b>语言</b>
+          <div>
+            <img width="96" height="26" alt="Java" src="./assets/tech/java.svg" /><img
+              width="96"
+              height="26"
+              alt="C++"
+              src="./assets/tech/cplusplus.svg"
+            /><img width="96" height="26" alt="TypeScript" src="./assets/tech/typescript.svg" /><img
+              width="96"
+              height="26"
+              alt="JavaScript"
+              src="./assets/tech/javascript.svg"
+            />
+          </div>
+        </div>
+        <div class="skills">
+          <b>后端框架</b>
+          <div>
+            <img width="96" height="26" alt="Spring Boot" src="./assets/tech/springboot.svg" /><img
+              width="96"
+              height="26"
+              alt="MyBatis"
+              src="./assets/tech/mybatis.svg"
+            />
+          </div>
+        </div>
+        <div class="skills">
+          <b>数据库与缓存</b>
+          <div>
+            <img width="96" height="26" alt="MySQL" src="./assets/tech/mysql.svg" /><img
+              width="96"
+              height="26"
+              alt="PostgreSQL"
+              src="./assets/tech/postgresql.svg"
+            /><img width="96" height="26" alt="Redis" src="./assets/tech/redis.svg" /><img
+              width="96"
+              height="26"
+              alt="SQLite"
+              src="./assets/tech/sqlite.svg"
+            />
+          </div>
+        </div>
+        <div class="skills">
+          <b>前端开发</b>
+          <div>
+            <img width="96" height="26" alt="HTML" src="./assets/tech/html.svg" /><img
+              width="96"
+              height="26"
+              alt="CSS"
+              src="./assets/tech/css.svg"
+            /><img width="96" height="26" alt="React" src="./assets/tech/react.svg" /><img
+              width="96"
+              height="26"
+              alt="Vue.js"
+              src="./assets/tech/vuedotjs.svg"
+            /><img width="96" height="26" alt="Vite" src="./assets/tech/vite.svg" /><img
+              width="96"
+              height="26"
+              alt="uni-app"
+              src="./assets/tech/uni-app.svg"
+            />
+          </div>
+        </div>
+        <div class="skills">
+          <b>开发工具</b>
+          <div>
+            <img width="96" height="26" alt="Git" src="./assets/tech/git.svg" /><img
+              width="96"
+              height="26"
+              alt="Maven"
+              src="./assets/tech/apachemaven.svg"
+            /><img width="96" height="26" alt="Nginx" src="./assets/tech/nginx.svg" /><img
+              width="96"
+              height="26"
+              alt="Codex"
+              src="./assets/tech/codex.svg"
+            />
+          </div>
+        </div>
+      </section>
+      <section id="contests">
+        <h2><i aria-hidden="true">☆</i>算法竞赛</h2>
+        <div class="award">
+          <b>2026 年 CCPC 中国大学生程序设计竞赛全国邀请赛（秦皇岛）</b><em>🥈 银奖</em>
+        </div>
+        <div class="award">
+          <b>2026 年辽宁省大学生程序设计竞赛暨 ICPC 国际大学生程序设计竞赛（辽宁省赛）</b
+          ><em>🥉 铜奖<br />⚡ 最快解题奖</em>
+        </div>
+        <details>
+          <summary>其他 5 项获奖记录与 4 次参赛经历</summary>
+          <table>
+            <thead>
+              <tr>
+                <th>赛事</th>
+                <th>奖项</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2026 年中国高校计算机大赛—团体程序设计天梯赛（湖北省“华山论剑”组）</td>
+                <td>团队三等奖（华农二队）</td>
+              </tr>
+              <tr>
+                <td>2026 年第九届牛客暑期多校训练营</td>
+                <td>三等奖</td>
+              </tr>
+              <tr>
+                <td>2026 年第九届牛客寒假算法基础集训营</td>
+                <td>二等奖</td>
+              </tr>
+              <tr>
+                <td>华中农业大学第十五届程序设计竞赛（2026）</td>
+                <td>三等奖</td>
+              </tr>
+              <tr>
+                <td>华中农业大学第十五届程序设计竞赛新生赛（2025）</td>
+                <td>二等奖</td>
+              </tr>
+            </tbody>
+          </table>
+          <h3>其他参赛经历</h3>
+          <ul>
+            <li>2026 年 ICPC 国际大学生程序设计竞赛全国邀请赛（沈阳） · <strong>185th</strong></li>
+            <li>第 51 届 ICPC 国际大学生程序设计竞赛亚洲区域赛（西安） · <strong>310th</strong></li>
+            <li>第 51 届 ICPC 国际大学生程序设计竞赛亚洲区域赛（沈阳） · <strong>291st</strong></li>
+            <li>第 12 届 CCPC 中国大学生程序设计竞赛（厦门） · <strong>187th</strong></li>
+          </ul>
+        </details>
+      </section>
+      <footer>武汉 · 天津<a href="#top">回到顶部 ↑</a></footer>
+    </main>
+    <script src="./theme.js"></script>
+  </body>
 </html>
