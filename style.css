@@ -26,7 +26,8 @@ a { color: var(--link); text-underline-offset: .2em; }
 .bar, .bar nav, .brand, .links { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
 .bar { padding-block: 22px; justify-content: space-between; }
 .brand { color: var(--ink); font-family: ui-monospace, monospace; font-size: 19px; font-weight: 700; text-decoration: none; gap: 10px; }
-.brand img { border-radius: 50%; }
+/* 页眉标志沿用 PNG 自带的圆角，避免裁成圆形。 */
+.brand img { object-fit: contain; }
 .bar nav a { font-size: .9rem; }
 .language { border-inline-start: 1px solid var(--line); padding-inline-start: 14px; }
 .skip { position: absolute; left: -100vw; }
