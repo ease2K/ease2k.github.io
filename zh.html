@@ -67,29 +67,6 @@
           <div class="row">
             <h3>
               <a
-                href="https://github.com/ease2K/ease2k-blog-springboot-public"
-                target="_blank"
-                rel="noopener noreferrer"
-                >ease2k Blog <span aria-hidden="true">↗</span></a
-              >
-            </h3>
-            <div>
-              我把博客后端从 Node.js 迁到 Spring Boot，保留了 React 前端。博客支持 Markdown
-              草稿、全文搜索和 RSS 订阅。
-              <small
-                >Spring Boot · PostgreSQL · React ·
-                <a
-                  href="https://github.com/ease2K/ease2k-blog-public"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Node.js 旧版 <span aria-hidden="true">↗</span></a
-                ></small
-              >
-            </div>
-          </div>
-          <div class="row">
-            <h3>
-              <a
                 href="https://github.com/ease2K/ease2k-Life-public"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -97,12 +74,39 @@
               >
             </h3>
             <div>
-              从探店笔记进入餐厅，用同一账号点餐和查单。各门店独立管理库存、订单与员工权限。
-              <small>Spring Boot · MySQL · Redis · React · Taro</small>
+              <p>我把 Review 和 Takeout 整合成了多门店本地生活平台。比如，选好午餐后去另一家店挑饮料，再回到第一家店，刚才选的午餐还在购物袋里。</p>
+              <p><b>探店与抢券</b>　切换城市，按距离查找商铺，发布图文笔记、点赞和回复评论。抢限量券时，Lua 检查库存和购买记录，Redis Stream 将订单交给后台异步处理。</p>
+              <p><b>点餐与查单</b>　从商铺进入 H5，沿用点评账号和地址簿，选口味、搭套餐、提交订单并模拟支付。回到点评就能查看配送进度。</p>
+              <p><b>门店经营</b>　店长管理菜单、库存和营业状态，查看营业额与客单价，按岗位分配接单、配送和退款权限。WebSocket 只向有权限的本店员工推送订单通知。</p>
+              <p><b>平台管理</b>　平台可开通或暂停门店外卖服务、管理店长账号，跨店查阅调价和退款记录。有订单尚未完成时，系统会阻止停用服务。</p>
+              <p><b>库存与隔离</b>　MySQL 视图按门店限制读写。下单时在同一事务内扣减库存并记录预留量，取消、拒单或超时后按记录回补。</p>
+              <small>Spring Boot · MySQL · Redis · React · Taro · <a href="https://eas1ng-ease2k.cn/entry/ease2k-life" target="_blank" rel="noopener noreferrer">项目手记 <span aria-hidden="true">↗</span></a></small>
+            </div>
+          </div>
+          <div class="row">
+            <h3>
+              <a
+                href="https://github.com/ease2K/ease2k-blog-springboot-public"
+                target="_blank"
+                rel="noopener noreferrer"
+                >ease2k Blog <span aria-hidden="true">↗</span></a
+              >
+            </h3>
+            <div>
+              <p>我把个人博客从 Node.js 迁到 Spring Boot，保留 React 前端。工作台支持 Markdown 草稿、图片管理和历史版本，读者可以切换中英文、全文搜索或订阅 RSS。</p>
+              <p>文章和历史版本保存在 PostgreSQL。发布后，首页、详情页和全文搜索共用一份公开内容快照。即使多位读者同时访问，也能共用一次重建的结果。</p>
+              <p>把文章转为私有后，搜索会改用新版本的缓存键。即使快照重建失败，旧正文也不会重新出现在搜索结果里。</p>
+              <small
+                >Spring Boot · PostgreSQL · React ·
+                <a
+                  href="https://github.com/ease2K/ease2k-blog-public"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Node.js 旧版 <span aria-hidden="true">↗</span></a
+                > · <a href="https://eas1ng-ease2k.cn/entry/personal-blog" target="_blank" rel="noopener noreferrer">项目手记 <span aria-hidden="true">↗</span></a></small>
             </div>
           </div>
         </div>
-        <!-- 两个独立版沿用上方项目的双栏布局。 -->
         <div class="pair">
           <div class="row">
             <h3>
@@ -111,8 +115,9 @@
               >
             </h3>
             <div>
-              按城市和距离找店，发布探店笔记、评论和抢券。独立版已停止常规维护，后续开发转至 ease2k-Life。
-              <small>Spring Boot · MySQL · Redis · Redisson · React</small>
+              <p><b>独立版已停更</b>，后续开发转至 ease2k-Life。</p>
+              <p>Redis GEO 用于按距离找店。有序集合记录笔记点赞时间，支持展示最早点赞的读者。抢券时，Lua 检查一人一单并预扣库存，消费者通过 Redisson 锁协调订单写入。</p>
+              <small>Spring Boot · MySQL · Redis · Redisson · React · <a href="https://eas1ng-ease2k.cn/entry/ease2k-review" target="_blank" rel="noopener noreferrer">项目手记 <span aria-hidden="true">↗</span></a></small>
             </div>
           </div>
           <div class="row">
@@ -122,8 +127,9 @@
               >
             </h3>
             <div>
-              顾客通过 H5 或微信小程序点餐，商家实时接单、处理配送。单店版仅修复安全问题和严重缺陷，新功能转至 ease2k-Life。
-              <small>Spring Boot · MySQL · WebSocket · React · Taro</small>
+              <p><b>单店版已停止功能更新</b>，仅修复安全问题和严重缺陷。新功能转至 ease2k-Life。</p>
+              <p>顾客通过 H5 或微信小程序下单，服务端重新核价并防止重复提交。商家实时接单、更新配送进度。可选用 RabbitMQ 处理超时检查，用 Kafka 记录订单事件。</p>
+              <small>Spring Boot · MySQL · WebSocket · React · Taro · <a href="https://eas1ng-ease2k.cn/entry/ease2k-sky-out" target="_blank" rel="noopener noreferrer">项目手记 <span aria-hidden="true">↗</span></a></small>
             </div>
           </div>
         </div>

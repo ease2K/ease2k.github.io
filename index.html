@@ -69,29 +69,6 @@
           <div class="row">
             <h3>
               <a
-                href="https://github.com/ease2K/ease2k-blog-springboot-public"
-                target="_blank"
-                rel="noopener noreferrer"
-                >ease2k Blog <span aria-hidden="true">↗</span></a
-              >
-            </h3>
-            <div>
-              I moved my blog from Node.js to Spring Boot and kept the React frontend. It supports
-              Markdown drafts, full-text search and RSS.
-              <small
-                >Spring Boot · PostgreSQL · React ·
-                <a
-                  href="https://github.com/ease2K/ease2k-blog-public"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Node.js version <span aria-hidden="true">↗</span></a
-                ></small
-              >
-            </div>
-          </div>
-          <div class="row">
-            <h3>
-              <a
                 href="https://github.com/ease2K/ease2k-Life-public"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -99,12 +76,39 @@
               >
             </h3>
             <div>
-              Customers go from reviews to checkout with one account. Each store manages its own stock, orders and staff permissions.
-              <small>Spring Boot · MySQL · Redis · React · Taro</small>
+              <p>I combined Review and Takeout into a local discovery and ordering platform. Pick lunch at one restaurant, browse drinks at another, then come back to find lunch still in your cart.</p>
+              <p><b>Discovery</b> · Find nearby shops by city and distance, share photo reviews, like posts and reply to comments. For limited vouchers, Lua checks stock and past purchases before Redis Streams queue the order.</p>
+              <p><b>Ordering</b> · Open the mobile menu from a listing with your existing account and saved addresses. Customize dishes, build a meal, simulate payment and track delivery from the review site.</p>
+              <p><b>Store operations</b> · Managers edit menus, adjust stock, open or close the store and review revenue and average order value. They assign delivery and refund permissions. WebSocket alerts reach authorized staff at the right store.</p>
+              <p><b>Platform controls</b> · Admins manage store accounts and delivery access, and audit price changes and refunds across stores. Open orders prevent a store from being deactivated.</p>
+              <p><b>Inventory</b> · MySQL views restrict each store’s data access. Checkout deducts stock and records the reservation in one transaction. A cancellation, rejection or timeout restores exactly what was reserved.</p>
+              <small>Spring Boot · MySQL · Redis · React · Taro · <a href="https://eas1ng-ease2k.cn/entry/ease2k-life" target="_blank" rel="noopener noreferrer">Project notes <span aria-hidden="true">↗</span></a></small>
+            </div>
+          </div>
+          <div class="row">
+            <h3>
+              <a
+                href="https://github.com/ease2K/ease2k-blog-springboot-public"
+                target="_blank"
+                rel="noopener noreferrer"
+                >ease2k Blog <span aria-hidden="true">↗</span></a
+              >
+            </h3>
+            <div>
+              <p>I migrated my blog from Node.js to Spring Boot and kept the React frontend. The editor supports Markdown drafts, images and revision history. Readers can switch languages, search full text or subscribe via RSS.</p>
+              <p>PostgreSQL stores articles and revisions. After publication, the homepage, article pages and search index share a snapshot of public posts. Concurrent readers can reuse the same rebuild.</p>
+              <p>When a post goes private, search switches to a new cache key. If rebuilding fails, the site temporarily suspends requests for that content to keep the old text private.</p>
+              <small
+                >Spring Boot · PostgreSQL · React ·
+                <a
+                  href="https://github.com/ease2K/ease2k-blog-public"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Node.js version <span aria-hidden="true">↗</span></a
+                > · <a href="https://eas1ng-ease2k.cn/entry/personal-blog" target="_blank" rel="noopener noreferrer">Project notes <span aria-hidden="true">↗</span></a></small>
             </div>
           </div>
         </div>
-        <!-- 两个独立版沿用上方项目的双栏布局。 -->
         <div class="pair">
           <div class="row">
             <h3>
@@ -113,8 +117,9 @@
               >
             </h3>
             <div>
-              Find nearby shops, share reviews, comment and claim limited vouchers. Regular maintenance has ended. Development continues in ease2k-Life.
-              <small>Spring Boot · MySQL · Redis · Redisson · React</small>
+              <p><b>Standalone development has ended.</b> Work continues in ease2k-Life.</p>
+              <p>Redis GEO finds nearby shops. Sorted sets track the earliest likes on photo reviews. During voucher sales, Lua limits each buyer to one order and reserves stock. Redisson locks coordinate database writes.</p>
+              <small>Spring Boot · MySQL · Redis · Redisson · React · <a href="https://eas1ng-ease2k.cn/entry/ease2k-review" target="_blank" rel="noopener noreferrer">Project notes <span aria-hidden="true">↗</span></a></small>
             </div>
           </div>
           <div class="row">
@@ -124,8 +129,9 @@
               >
             </h3>
             <div>
-              Order from a single store on mobile web or WeChat. Merchants receive live orders and manage deliveries. Only security and critical fixes continue here. New features go to ease2k-Life.
-              <small>Spring Boot · MySQL · WebSocket · React · Taro</small>
+              <p><b>Feature development has ended.</b> Only security and critical fixes continue. New features go to ease2k-Life.</p>
+              <p>Customers order on mobile web or WeChat. The server checks prices and prevents duplicate submissions. Merchants receive live alerts and update deliveries. Optional RabbitMQ jobs check timeouts and Kafka carries order events.</p>
+              <small>Spring Boot · MySQL · WebSocket · React · Taro · <a href="https://eas1ng-ease2k.cn/entry/ease2k-sky-out" target="_blank" rel="noopener noreferrer">Project notes <span aria-hidden="true">↗</span></a></small>
             </div>
           </div>
         </div>
