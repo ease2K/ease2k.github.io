@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="ease2K，华中农业大学计算机科学与技术专业学生。了解我的多门店点餐平台 ease2k-Life、个人博客和算法竞赛经历。"
+      content="ease2K 的个人网站，主攻 Java 后端开发，展示全栈项目与竞赛经历。"
     />
     <meta name="theme-color" content="#ffffff" />
-    <title>ease2K · Java 后端开发者</title>
+    <title>ease2K · AI 全栈开发者</title>
     <link rel="icon" href="./assets/ease2k-logo.png" />
     <link rel="stylesheet" href="./style.css?v=3" />
     <!-- 在样式加载前确定主题，减少首屏颜色闪变。 -->
@@ -42,13 +42,14 @@
     <main id="main">
       <h1><img src="./assets/header.svg" alt="Hi, I’m ease2K" /></h1>
       <div class="intro" id="about">
-        <div class="role"><b>Java 后端开发者</b><span>·</span>曾是算法竞赛选手</div>
-        <!-- 项目区分别介绍交易流程和内容发布。 -->
-        <div class="focus-points" aria-label="开发工具与框架">
-          <span>Spring Boot</span><span>React / Taro</span><span>Codex</span>
+        <div class="role"><b>AI 全栈开发者</b><span>·</span>曾是算法竞赛选手</div>
+        <!-- 用简短标签突出当前关注方向。 -->
+        <div class="focus-points" aria-label="关注方向">
+          <span>Java 后端</span><span>React 前端</span><span>算法竞赛</span>
         </div>
         <p>
-          我在华中农业大学读计算机科学与技术，曾用 C++ 参加 ICPC 和 CCPC。<br />最近我把探店和点餐接到了一起，也在自己的博客里记录开发过程。
+          我在华中农业大学读计算机科学与技术，主攻 Java 后端开发。<br />我曾用 C++ 参加 ICPC 和
+          CCPC，现在做全栈项目，也在博客里分享开发心得。
         </p>
         <nav id="contact">
           <a href="https://github.com/ease2K" target="_blank" rel="noopener noreferrer"
@@ -65,34 +66,39 @@
         <div class="pair">
           <div class="row">
             <h3>
-              <a href="https://github.com/ease2K/ease2k-Life-public" target="_blank" rel="noopener noreferrer"
-                >ease2k-Life <span aria-hidden="true">↗</span></a
-              >
-            </h3>
-            <div>
-              在一家店选好午餐，再去另一家店挑饮料，回来时午餐还在购物袋里。我把点评和外卖接入同一个账号，购物袋、库存和订单都按门店分开。
-              <small>
-                Spring Boot · MySQL · Redis ·
-                <a href="https://github.com/ease2K/ease2k-Life-public/blob/main/GUIDE.md" target="_blank" rel="noopener noreferrer"
-                  >开发指南 <span aria-hidden="true">↗</span></a
-                >
-              </small>
-            </div>
-          </div>
-          <div class="row">
-            <h3>
-              <a href="https://github.com/ease2K/ease2k-blog-springboot-public" target="_blank" rel="noopener noreferrer"
+              <a
+                href="https://github.com/ease2K/ease2k-blog-springboot-public"
+                target="_blank"
+                rel="noopener noreferrer"
                 >ease2k Blog <span aria-hidden="true">↗</span></a
               >
             </h3>
             <div>
-              我在这里写技术文章和每日小记。把后端从 Node.js 迁到 Spring Boot 后，我给工作台加上了版本管理，也让首页和搜索共用一份公开文章快照。
-              <small>
-                React · PostgreSQL ·
-                <a href="https://eas1ng-ease2k.cn/entry/personal-blog" target="_blank" rel="noopener noreferrer"
-                  >项目手记 <span aria-hidden="true">↗</span></a
-                >
-              </small>
+              我把博客后端从 Node.js 迁到 Spring Boot，保留了 React 前端。博客支持 Markdown
+              草稿、全文搜索和 RSS 订阅。
+              <small
+                >Spring Boot · PostgreSQL · React ·
+                <a
+                  href="https://github.com/ease2K/ease2k-blog-public"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Node.js 旧版 <span aria-hidden="true">↗</span></a
+                ></small
+              >
+            </div>
+          </div>
+          <div class="row">
+            <h3>
+              <a
+                href="https://github.com/ease2K/ease2k-Life-public"
+                target="_blank"
+                rel="noopener noreferrer"
+                >ease2k-Life <span aria-hidden="true">↗</span></a
+              >
+            </h3>
+            <div>
+              从探店笔记进入餐厅，用同一账号点餐和查单。各门店独立管理库存、订单与员工权限。
+              <small>Spring Boot · MySQL · Redis · React · Taro</small>
             </div>
           </div>
         </div>
