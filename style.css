@@ -152,43 +152,64 @@ i {
   font: 600 20px/1 monospace;
   color: var(--accent);
 }
-.pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-top: 20px;
-}
-.row {
-  display: flex;
-  flex-direction: column;
-  padding-right: 28px;
-  gap: 8px;
-  min-width: 0;
-}
-.row + .row {
-  border-left: 1px solid var(--line);
-  padding: 0 0 0 28px;
-}
-.row > div {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+/* 项目按阅读顺序纵向排列，长标题和技术标签可独立换行。 */
+.projects article {
+  padding: 20px 0;
   font-size: 15px;
 }
-/* 项目长文分段，沿用原有双栏和底部技术栈对齐方式。 */
-.projects .row p {
-  margin: 0;
+.projects article + article {
+  border-top: 1px solid var(--line);
 }
-.projects .row p + p {
-  margin-top: 10px;
+.projects article:last-child {
+  padding-bottom: 0;
 }
 h3 {
   font-size: 18px;
 }
-small {
+.projects h3,
+.project-stack,
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.projects p,
+.projects ul {
+  margin: 9px 0 0;
+  max-width: 78ch;
+}
+.projects ul {
+  padding-left: 1.3em;
+}
+.projects li + li {
+  margin-top: 6px;
+}
+.projects li::marker {
   color: var(--sub);
+}
+.project-stack {
+  margin-top: 14px;
+  gap: 6px;
+}
+.project-status,
+.project-stack span {
+  border-radius: 5px;
+  padding: 2px 8px;
   font-size: 13px;
-  padding-top: 14px;
-  margin-top: auto;
+  font-weight: 500;
+  color: var(--text);
+  background: color-mix(in srgb, var(--ink) 7%, var(--paper));
+}
+.project-status {
+  color: var(--sub);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.project-links {
+  margin-top: 12px;
+  gap: 6px 18px;
+  font-size: 14px;
 }
 .skills,
 .award {
@@ -262,18 +283,6 @@ footer {
   }
   header {
     padding: 18px 0;
-  }
-  .pair {
-    display: block;
-  }
-  .row {
-    padding: 0;
-  }
-  .row + .row {
-    border: 0;
-    border-top: 1px solid var(--line);
-    padding: 18px 0 0;
-    margin-top: 18px;
   }
   .skills,
   .award {
