@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#ffffff" />
     <title>ease2K · AI 全栈开发者</title>
     <link rel="icon" href="./assets/ease2k-logo.png" />
-    <link rel="stylesheet" href="./style.css?v=3" />
+    <link rel="stylesheet" href="./style.css?v=4" />
     <!-- 在样式加载前确定主题，减少首屏颜色闪变。 -->
     <script>
       try {
@@ -63,169 +63,133 @@
       </div>
       <section class="projects" id="projects">
         <h2><i aria-hidden="true">&lt;/&gt;</i>精选项目</h2>
-        <div class="pair">
-          <div class="row">
-            <h3>
-              <a
-                href="https://github.com/ease2K/ease2k-Life-public"
-                target="_blank"
-                rel="noopener noreferrer"
-                >ease2k-Life <span aria-hidden="true">↗</span></a
-              >
-            </h3>
-            <div>
-              <p>我把 Review 和 Takeout 整合成了多门店本地生活平台。比如，选好午餐后去另一家店挑饮料，再回到第一家店，刚才选的午餐还在购物袋里。</p>
-              <p><b>探店与抢券</b>　切换城市，按距离查找商铺，发布图文笔记、点赞和回复评论。抢限量券时，Lua 检查库存和购买记录，Redis Stream 将订单交给后台异步处理。</p>
-              <p><b>点餐与查单</b>　从商铺进入 H5，沿用点评账号和地址簿，选口味、搭套餐、提交订单并模拟支付。回到点评就能查看配送进度。</p>
-              <p><b>门店经营</b>　店长管理菜单、库存和营业状态，查看营业额与客单价，按岗位分配接单、配送和退款权限。WebSocket 只向有权限的本店员工推送订单通知。</p>
-              <p><b>平台管理</b>　平台可开通或暂停门店外卖服务、管理店长账号，跨店查阅调价和退款记录。有订单尚未完成时，系统会阻止停用服务。</p>
-              <p><b>库存与隔离</b>　MySQL 视图按门店限制读写。下单时在同一事务内扣减库存并记录预留量，取消、拒单或超时后按记录回补。</p>
-              <small>Spring Boot · MySQL · Redis · React · Taro · <a href="https://eas1ng-ease2k.cn/entry/ease2k-life" target="_blank" rel="noopener noreferrer">项目手记 <span aria-hidden="true">↗</span></a></small>
-            </div>
+        <article>
+          <h3><a href="https://github.com/ease2K/ease2k-Life-public" target="_blank" rel="noopener noreferrer">ease2k-Life <span aria-hidden="true">↗</span></a></h3>
+          <p>多商户本地生活平台。我把 Review 的探店社区和 Takeout 的点餐系统整合起来，让顾客用同一个账号从探店笔记进入餐厅、点餐和查单。</p>
+          <ul>
+            <li><b>城市探店</b>　切换城市，按距离找店，发布图文笔记、回复评论，查看点赞排行。</li>
+            <li><b>优惠券秒杀</b>　Lua 检查库存和购买记录，限制每人每券一单。预扣库存后，通过 Redis Streams 异步处理订单。</li>
+            <li><b>在线点餐</b>　各店共用账号和地址簿，购物袋按店保存。顾客可以选口味、搭套餐、模拟支付并跟踪配送。</li>
+            <li><b>商家经营</b>　店长管理菜单、库存和报表，按岗位分配接单、配送和退款权限。取消或拒单时，系统按实际预留量回补库存。</li>
+            <li><b>平台管理</b>　平台管理店长账号、启停外卖服务并审计跨店操作。MySQL 视图限制商家只能读写本店数据。</li>
+          </ul>
+          <div class="project-stack">
+            <span>Java</span><span>Spring Boot</span><span>MyBatis-Plus</span><span>MySQL</span><span>Redis</span><span>Redisson</span><span>WebSocket</span><span>React</span><span>TypeScript</span><span>Taro</span>
           </div>
-          <div class="row">
-            <h3>
-              <a
-                href="https://github.com/ease2K/ease2k-blog-springboot-public"
-                target="_blank"
-                rel="noopener noreferrer"
-                >ease2k Blog <span aria-hidden="true">↗</span></a
-              >
-            </h3>
-            <div>
-              <p>我把个人博客从 Node.js 迁到 Spring Boot，保留 React 前端。工作台支持 Markdown 草稿、图片管理和历史版本，读者可以切换中英文、全文搜索或订阅 RSS。</p>
-              <p>文章和历史版本保存在 PostgreSQL。发布后，首页、详情页和全文搜索共用一份公开内容快照。即使多位读者同时访问，也能共用一次重建的结果。</p>
-              <p>把文章转为私有后，搜索会改用新版本的缓存键。即使快照重建失败，旧正文也不会重新出现在搜索结果里。</p>
-              <small
-                >Spring Boot · PostgreSQL · React ·
-                <a
-                  href="https://github.com/ease2K/ease2k-blog-public"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Node.js 旧版 <span aria-hidden="true">↗</span></a
-                > · <a href="https://eas1ng-ease2k.cn/entry/personal-blog" target="_blank" rel="noopener noreferrer">项目手记 <span aria-hidden="true">↗</span></a></small>
-            </div>
+          <div class="project-links">
+            <a href="https://github.com/ease2K/ease2k-Life-public" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/ease2K/ease2k-Life-public/blob/main/GUIDE.md" target="_blank" rel="noopener noreferrer">开发指南</a>
+            <a href="https://eas1ng-ease2k.cn/entry/ease2k-life" target="_blank" rel="noopener noreferrer">项目介绍</a>
           </div>
-        </div>
-        <div class="pair">
-          <div class="row">
-            <h3>
-              <a href="https://github.com/ease2K/ease2k-Review-public" target="_blank" rel="noopener noreferrer"
-                >ease2k-Review <span aria-hidden="true">↗</span></a
-              >
-            </h3>
-            <div>
-              <p><b>独立版已停更</b>，后续开发转至 ease2k-Life。</p>
-              <p>Redis GEO 用于按距离找店。有序集合记录笔记点赞时间，支持展示最早点赞的读者。抢券时，Lua 检查一人一单并预扣库存，消费者通过 Redisson 锁协调订单写入。</p>
-              <small>Spring Boot · MySQL · Redis · Redisson · React · <a href="https://eas1ng-ease2k.cn/entry/ease2k-review" target="_blank" rel="noopener noreferrer">项目手记 <span aria-hidden="true">↗</span></a></small>
-            </div>
+        </article>
+        <article>
+          <h3><a href="https://github.com/ease2K/ease2k-blog-springboot-public" target="_blank" rel="noopener noreferrer">ease2k Blog <span aria-hidden="true">↗</span></a></h3>
+          <p>我把个人博客的后端从 Node.js 迁到 Spring Boot，保留了 React 前端。工作台支持 Markdown 草稿、图片管理和版本历史，读者可以切换中英文、全文搜索或订阅 RSS。</p>
+          <p>文章和历史版本存入 PostgreSQL。首页、详情页和搜索索引共用一份公开快照，文章转为私有后，新的搜索请求会使用新的缓存键。</p>
+          <div class="project-stack">
+            <span>Java</span><span>Spring Boot</span><span>MyBatis</span><span>PostgreSQL</span><span>Redis</span><span>Caffeine</span><span>React</span><span>TypeScript</span><span>Nginx</span>
           </div>
-          <div class="row">
-            <h3>
-              <a href="https://github.com/ease2K/ease2k-Takeout-public" target="_blank" rel="noopener noreferrer"
-                >ease2k-Takeout <span aria-hidden="true">↗</span></a
-              >
-            </h3>
-            <div>
-              <p><b>单店版已停止功能更新</b>，仅修复安全问题和严重缺陷。新功能转至 ease2k-Life。</p>
-              <p>顾客通过 H5 或微信小程序下单，服务端重新核价并防止重复提交。商家实时接单、更新配送进度。可选用 RabbitMQ 处理超时检查，用 Kafka 记录订单事件。</p>
-              <small>Spring Boot · MySQL · WebSocket · React · Taro · <a href="https://eas1ng-ease2k.cn/entry/ease2k-sky-out" target="_blank" rel="noopener noreferrer">项目手记 <span aria-hidden="true">↗</span></a></small>
-            </div>
+          <div class="project-links">
+            <a href="https://github.com/ease2K/ease2k-blog-springboot-public" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://eas1ng-ease2k.cn/" target="_blank" rel="noopener noreferrer">在线访问</a>
+            <a href="https://eas1ng-ease2k.cn/entry/personal-blog" target="_blank" rel="noopener noreferrer">项目介绍</a>
+            <a href="https://github.com/ease2K/ease2k-blog-public" target="_blank" rel="noopener noreferrer">Node.js 旧版</a>
           </div>
-        </div>
+        </article>
+        <article>
+          <h3><a href="https://github.com/ease2K/ease2k-Review-public" target="_blank" rel="noopener noreferrer">ease2k-Review <span aria-hidden="true">↗</span></a><span class="project-status">已停更</span></h3>
+          <p>城市探店与商铺点评系统。用 Redis GEO 查找附近商铺，用有序集合记录笔记点赞顺序，通过 Lua 和 Redisson 处理并发抢券。</p>
+          <p>独立版已停止常规维护，后续开发转至 ease2k-Life。</p>
+          <div class="project-stack">
+            <span>Java</span><span>Spring Boot</span><span>MyBatis-Plus</span><span>MySQL</span><span>Redis</span><span>Redisson</span><span>React</span><span>TypeScript</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/ease2K/ease2k-Review-public" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://eas1ng-ease2k.cn/entry/ease2k-review" target="_blank" rel="noopener noreferrer">项目介绍</a>
+          </div>
+        </article>
+        <article>
+          <h3><a href="https://github.com/ease2K/ease2k-Takeout-public" target="_blank" rel="noopener noreferrer">ease2k-Takeout <span aria-hidden="true">↗</span></a><span class="project-status">已停止功能更新</span></h3>
+          <p>单店外卖系统，包含商家后台、H5 顾客端和微信小程序。服务端核价并防止重复下单，商家实时接单、跟踪配送、查看经营报表。</p>
+          <p>单店版仅修复安全问题和严重缺陷，新功能转至 ease2k-Life。</p>
+          <div class="project-stack">
+            <span>Java</span><span>Spring Boot</span><span>MyBatis</span><span>MySQL</span><span>Redis</span><span>RabbitMQ</span><span>Kafka</span><span>WebSocket</span><span>React</span><span>Taro</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/ease2K/ease2k-Takeout-public" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://eas1ng-ease2k.cn/entry/ease2k-sky-out" target="_blank" rel="noopener noreferrer">项目介绍</a>
+          </div>
+        </article>
       </section>
       <section id="stack">
         <h2><i aria-hidden="true">⌘</i>技术栈</h2>
         <div class="skills">
-          <b>语言</b>
+          <b>编程语言</b>
           <div>
-            <img width="96" height="26" alt="Java" src="./assets/tech/java.svg" /><img
-              width="96"
-              height="26"
-              alt="C++"
-              src="./assets/tech/cplusplus.svg"
-            /><img width="96" height="26" alt="TypeScript" src="./assets/tech/typescript.svg" /><img
-              width="96"
-              height="26"
-              alt="JavaScript"
-              src="./assets/tech/javascript.svg"
-            />
+            <img src="./assets/tech/java.svg" width="96" height="26" alt="Java">
+            <img src="./assets/tech/cplusplus.svg" width="96" height="26" alt="C++">
+            <img src="./assets/tech/typescript.svg" width="96" height="26" alt="TypeScript">
+            <img src="./assets/tech/javascript.svg" width="96" height="26" alt="JavaScript">
+            <img src="./assets/tech/python.svg" width="96" height="26" alt="Python">
+            <img src="./assets/tech/lua.svg" width="96" height="26" alt="Lua">
           </div>
         </div>
         <div class="skills">
-          <b>后端框架</b>
+          <b>后端开发</b>
           <div>
-            <img width="96" height="26" alt="Spring Boot" src="./assets/tech/springboot.svg" /><img
-              width="96"
-              height="26"
-              alt="MyBatis"
-              src="./assets/tech/mybatis.svg"
-            />
+            <img src="./assets/tech/springboot.svg" width="96" height="26" alt="Spring Boot">
+            <img src="./assets/tech/spring.svg" width="96" height="26" alt="Spring MVC">
+            <img src="./assets/tech/mybatis.svg" width="96" height="26" alt="MyBatis">
+            <img src="./assets/tech/mybatis-plus.svg" width="96" height="26" alt="MyBatis-Plus">
+            <img src="./assets/tech/springsecurity.svg" width="96" height="26" alt="Spring Security">
           </div>
         </div>
         <div class="skills">
           <b>数据库与缓存</b>
           <div>
-            <img width="96" height="26" alt="MySQL" src="./assets/tech/mysql.svg" /><img
-              width="96"
-              height="26"
-              alt="PostgreSQL"
-              src="./assets/tech/postgresql.svg"
-            /><img width="96" height="26" alt="Redis" src="./assets/tech/redis.svg" /><img
-              width="96"
-              height="26"
-              alt="SQLite"
-              src="./assets/tech/sqlite.svg"
-            />
+            <img src="./assets/tech/mysql.svg" width="96" height="26" alt="MySQL">
+            <img src="./assets/tech/postgresql.svg" width="96" height="26" alt="PostgreSQL">
+            <img src="./assets/tech/sqlite.svg" width="96" height="26" alt="SQLite">
+            <img src="./assets/tech/redis.svg" width="96" height="26" alt="Redis">
+            <img src="./assets/tech/redisson.svg" width="96" height="26" alt="Redisson">
+            <img src="./assets/tech/caffeine.svg" width="96" height="26" alt="Caffeine">
           </div>
         </div>
-        <!-- 消息中间件与数据库分开展示。 -->
         <div class="skills">
-          <b>消息队列</b>
+          <b>消息与通信</b>
           <div>
-            <img width="96" height="26" alt="RabbitMQ" src="./assets/tech/rabbitmq.svg" /><img
-              width="96"
-              height="26"
-              alt="Apache Kafka"
-              src="./assets/tech/apachekafka.svg"
-            />
+            <img src="./assets/tech/rabbitmq.svg" width="96" height="26" alt="RabbitMQ">
+            <img src="./assets/tech/apachekafka.svg" width="96" height="26" alt="Apache Kafka">
+            <img src="./assets/tech/redisstreams.svg" width="96" height="26" alt="Redis Streams">
+            <img src="./assets/tech/websocket.svg" width="96" height="26" alt="WebSocket">
           </div>
         </div>
         <div class="skills">
           <b>前端开发</b>
           <div>
-            <img width="96" height="26" alt="HTML" src="./assets/tech/html.svg" /><img
-              width="96"
-              height="26"
-              alt="CSS"
-              src="./assets/tech/css.svg"
-            /><img width="96" height="26" alt="React" src="./assets/tech/react.svg" /><img
-              width="96"
-              height="26"
-              alt="Vue.js"
-              src="./assets/tech/vuedotjs.svg"
-            /><img width="96" height="26" alt="Vite" src="./assets/tech/vite.svg" /><img
-              width="96"
-              height="26"
-              alt="uni-app"
-              src="./assets/tech/uni-app.svg"
-            />
+            <img src="./assets/tech/html.svg" width="96" height="26" alt="HTML">
+            <img src="./assets/tech/css.svg" width="96" height="26" alt="CSS">
+            <img src="./assets/tech/react.svg" width="96" height="26" alt="React">
+            <img src="./assets/tech/vuedotjs.svg" width="96" height="26" alt="Vue.js">
+            <img src="./assets/tech/vite.svg" width="96" height="26" alt="Vite">
+            <img src="./assets/tech/tailwindcss.svg" width="96" height="26" alt="Tailwind CSS">
           </div>
         </div>
         <div class="skills">
-          <b>开发工具</b>
+          <b>跨端开发</b>
           <div>
-            <img width="96" height="26" alt="Git" src="./assets/tech/git.svg" /><img
-              width="96"
-              height="26"
-              alt="Maven"
-              src="./assets/tech/apachemaven.svg"
-            /><img width="96" height="26" alt="Nginx" src="./assets/tech/nginx.svg" /><img
-              width="96"
-              height="26"
-              alt="Codex"
-              src="./assets/tech/codex.svg"
-            />
+            <img src="./assets/tech/taro.svg" width="96" height="26" alt="Taro">
+            <img src="./assets/tech/uni-app.svg" width="96" height="26" alt="uni-app">
+            <img src="./assets/tech/wechat.svg" width="96" height="26" alt="微信小程序">
+          </div>
+        </div>
+        <div class="skills">
+          <b>部署与运维</b>
+          <div>
+            <img src="./assets/tech/linux.svg" width="96" height="26" alt="Linux">
+            <img src="./assets/tech/docker.svg" width="96" height="26" alt="Docker">
+            <img src="./assets/tech/nginx.svg" width="96" height="26" alt="Nginx">
+            <img src="./assets/tech/githubactions.svg" width="96" height="26" alt="GitHub Actions">
           </div>
         </div>
       </section>

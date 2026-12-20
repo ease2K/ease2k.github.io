@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#ffffff" />
     <title>ease2K · AI Full-Stack Developer</title>
     <link rel="icon" href="./assets/ease2k-logo.png" />
-    <link rel="stylesheet" href="./style.css?v=3" />
+    <link rel="stylesheet" href="./style.css?v=4" />
     <!-- 在样式加载前确定主题，减少首屏颜色闪变。 -->
     <script>
       try {
@@ -65,169 +65,133 @@
       </div>
       <section class="projects" id="projects">
         <h2><i aria-hidden="true">&lt;/&gt;</i>Featured projects</h2>
-        <div class="pair">
-          <div class="row">
-            <h3>
-              <a
-                href="https://github.com/ease2K/ease2k-Life-public"
-                target="_blank"
-                rel="noopener noreferrer"
-                >ease2k-Life <span aria-hidden="true">↗</span></a
-              >
-            </h3>
-            <div>
-              <p>I combined Review and Takeout into a local discovery and ordering platform. Pick lunch at one restaurant, browse drinks at another, then come back to find lunch still in your cart.</p>
-              <p><b>Discovery</b> · Find nearby shops by city and distance, share photo reviews, like posts and reply to comments. For limited vouchers, Lua checks stock and past purchases before Redis Streams queue the order.</p>
-              <p><b>Ordering</b> · Open the mobile menu from a listing with your existing account and saved addresses. Customize dishes, build a meal, simulate payment and track delivery from the review site.</p>
-              <p><b>Store operations</b> · Managers edit menus, adjust stock, open or close the store and review revenue and average order value. They assign delivery and refund permissions. WebSocket alerts reach authorized staff at the right store.</p>
-              <p><b>Platform controls</b> · Admins manage store accounts and delivery access, and audit price changes and refunds across stores. Open orders prevent a store from being deactivated.</p>
-              <p><b>Inventory</b> · MySQL views restrict each store’s data access. Checkout deducts stock and records the reservation in one transaction. A cancellation, rejection or timeout restores exactly what was reserved.</p>
-              <small>Spring Boot · MySQL · Redis · React · Taro · <a href="https://eas1ng-ease2k.cn/entry/ease2k-life" target="_blank" rel="noopener noreferrer">Project notes <span aria-hidden="true">↗</span></a></small>
-            </div>
+        <article>
+          <h3><a href="https://github.com/ease2K/ease2k-Life-public" target="_blank" rel="noopener noreferrer">ease2k-Life <span aria-hidden="true">↗</span></a></h3>
+          <p>I combined Review and Takeout into a multi-store platform. Customers can follow a restaurant review to the menu, order a meal and track it with one account.</p>
+          <ul>
+            <li><b>Local discovery</b>　Browse shops by city and distance, share photo reviews, reply to comments and see who liked a post first.</li>
+            <li><b>Flash vouchers</b>　Lua checks stock and limits each customer to one order per voucher. Redis Streams queues orders after stock is reserved.</li>
+            <li><b>Ordering</b>　Use saved addresses across stores and keep a separate cart at each one. Customize dishes, build a meal, simulate payment and track delivery.</li>
+            <li><b>Store operations</b>　Managers update menus, monitor stock and sales, and assign delivery and refund permissions. Canceled or rejected orders restore only the stock reserved.</li>
+            <li><b>Platform controls</b>　Admins manage store accounts, enable delivery and audit activity across stores. MySQL views restrict merchants to their own data.</li>
+          </ul>
+          <div class="project-stack">
+            <span>Java</span><span>Spring Boot</span><span>MyBatis-Plus</span><span>MySQL</span><span>Redis</span><span>Redisson</span><span>WebSocket</span><span>React</span><span>TypeScript</span><span>Taro</span>
           </div>
-          <div class="row">
-            <h3>
-              <a
-                href="https://github.com/ease2K/ease2k-blog-springboot-public"
-                target="_blank"
-                rel="noopener noreferrer"
-                >ease2k Blog <span aria-hidden="true">↗</span></a
-              >
-            </h3>
-            <div>
-              <p>I migrated my blog from Node.js to Spring Boot and kept the React frontend. The editor supports Markdown drafts, images and revision history. Readers can switch languages, search full text or subscribe via RSS.</p>
-              <p>PostgreSQL stores articles and revisions. After publication, the homepage, article pages and search index share a snapshot of public posts. Concurrent readers can reuse the same rebuild.</p>
-              <p>When a post goes private, search switches to a new cache key. If rebuilding fails, the site temporarily suspends requests for that content to keep the old text private.</p>
-              <small
-                >Spring Boot · PostgreSQL · React ·
-                <a
-                  href="https://github.com/ease2K/ease2k-blog-public"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Node.js version <span aria-hidden="true">↗</span></a
-                > · <a href="https://eas1ng-ease2k.cn/entry/personal-blog" target="_blank" rel="noopener noreferrer">Project notes <span aria-hidden="true">↗</span></a></small>
-            </div>
+          <div class="project-links">
+            <a href="https://github.com/ease2K/ease2k-Life-public" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/ease2K/ease2k-Life-public/blob/main/GUIDE.md" target="_blank" rel="noopener noreferrer">Developer guide</a>
+            <a href="https://eas1ng-ease2k.cn/entry/ease2k-life" target="_blank" rel="noopener noreferrer">Project notes</a>
           </div>
-        </div>
-        <div class="pair">
-          <div class="row">
-            <h3>
-              <a href="https://github.com/ease2K/ease2k-Review-public" target="_blank" rel="noopener noreferrer"
-                >ease2k-Review <span aria-hidden="true">↗</span></a
-              >
-            </h3>
-            <div>
-              <p><b>Standalone development has ended.</b> Work continues in ease2k-Life.</p>
-              <p>Redis GEO finds nearby shops. Sorted sets track the earliest likes on photo reviews. During voucher sales, Lua limits each buyer to one order and reserves stock. Redisson locks coordinate database writes.</p>
-              <small>Spring Boot · MySQL · Redis · Redisson · React · <a href="https://eas1ng-ease2k.cn/entry/ease2k-review" target="_blank" rel="noopener noreferrer">Project notes <span aria-hidden="true">↗</span></a></small>
-            </div>
+        </article>
+        <article>
+          <h3><a href="https://github.com/ease2K/ease2k-blog-springboot-public" target="_blank" rel="noopener noreferrer">ease2k Blog <span aria-hidden="true">↗</span></a></h3>
+          <p>I migrated my blog from Node.js to Spring Boot and kept the React frontend. The editor supports Markdown drafts, images and revision history. Readers can switch languages, search full text and subscribe via RSS.</p>
+          <p>PostgreSQL stores posts and revisions. The homepage, article pages and search index share a public snapshot. Making a post private changes the cache keys used for search.</p>
+          <div class="project-stack">
+            <span>Java</span><span>Spring Boot</span><span>MyBatis</span><span>PostgreSQL</span><span>Redis</span><span>Caffeine</span><span>React</span><span>TypeScript</span><span>Nginx</span>
           </div>
-          <div class="row">
-            <h3>
-              <a href="https://github.com/ease2K/ease2k-Takeout-public" target="_blank" rel="noopener noreferrer"
-                >ease2k-Takeout <span aria-hidden="true">↗</span></a
-              >
-            </h3>
-            <div>
-              <p><b>Feature development has ended.</b> Only security and critical fixes continue. New features go to ease2k-Life.</p>
-              <p>Customers order on mobile web or WeChat. The server checks prices and prevents duplicate submissions. Merchants receive live alerts and update deliveries. Optional RabbitMQ jobs check timeouts and Kafka carries order events.</p>
-              <small>Spring Boot · MySQL · WebSocket · React · Taro · <a href="https://eas1ng-ease2k.cn/entry/ease2k-sky-out" target="_blank" rel="noopener noreferrer">Project notes <span aria-hidden="true">↗</span></a></small>
-            </div>
+          <div class="project-links">
+            <a href="https://github.com/ease2K/ease2k-blog-springboot-public" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://eas1ng-ease2k.cn/" target="_blank" rel="noopener noreferrer">Live site</a>
+            <a href="https://eas1ng-ease2k.cn/entry/personal-blog" target="_blank" rel="noopener noreferrer">Project notes</a>
+            <a href="https://github.com/ease2K/ease2k-blog-public" target="_blank" rel="noopener noreferrer">Node.js version</a>
           </div>
-        </div>
+        </article>
+        <article>
+          <h3><a href="https://github.com/ease2K/ease2k-Review-public" target="_blank" rel="noopener noreferrer">ease2k-Review <span aria-hidden="true">↗</span></a><span class="project-status">Discontinued</span></h3>
+          <p>A local review app that uses Redis GEO for nearby shops, sorted sets for likes, and Lua and Redisson to handle concurrent voucher claims.</p>
+          <p>Regular maintenance has ended. Development continues in ease2k-Life.</p>
+          <div class="project-stack">
+            <span>Java</span><span>Spring Boot</span><span>MyBatis-Plus</span><span>MySQL</span><span>Redis</span><span>Redisson</span><span>React</span><span>TypeScript</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/ease2K/ease2k-Review-public" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://eas1ng-ease2k.cn/entry/ease2k-review" target="_blank" rel="noopener noreferrer">Project notes</a>
+          </div>
+        </article>
+        <article>
+          <h3><a href="https://github.com/ease2K/ease2k-Takeout-public" target="_blank" rel="noopener noreferrer">ease2k-Takeout <span aria-hidden="true">↗</span></a><span class="project-status">Maintenance only</span></h3>
+          <p>A single-store ordering system for mobile web and WeChat. The server verifies prices and prevents duplicate orders. Merchants receive live alerts, manage deliveries and view sales reports.</p>
+          <p>Only security and critical fixes continue here. New features go to ease2k-Life.</p>
+          <div class="project-stack">
+            <span>Java</span><span>Spring Boot</span><span>MyBatis</span><span>MySQL</span><span>Redis</span><span>RabbitMQ</span><span>Kafka</span><span>WebSocket</span><span>React</span><span>Taro</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/ease2K/ease2k-Takeout-public" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://eas1ng-ease2k.cn/entry/ease2k-sky-out" target="_blank" rel="noopener noreferrer">Project notes</a>
+          </div>
+        </article>
       </section>
       <section id="stack">
         <h2><i aria-hidden="true">⌘</i>Tech stack</h2>
         <div class="skills">
           <b>Languages</b>
           <div>
-            <img width="96" height="26" alt="Java" src="./assets/tech/java.svg" /><img
-              width="96"
-              height="26"
-              alt="C++"
-              src="./assets/tech/cplusplus.svg"
-            /><img width="96" height="26" alt="TypeScript" src="./assets/tech/typescript.svg" /><img
-              width="96"
-              height="26"
-              alt="JavaScript"
-              src="./assets/tech/javascript.svg"
-            />
+            <img src="./assets/tech/java.svg" width="96" height="26" alt="Java">
+            <img src="./assets/tech/cplusplus.svg" width="96" height="26" alt="C++">
+            <img src="./assets/tech/typescript.svg" width="96" height="26" alt="TypeScript">
+            <img src="./assets/tech/javascript.svg" width="96" height="26" alt="JavaScript">
+            <img src="./assets/tech/python.svg" width="96" height="26" alt="Python">
+            <img src="./assets/tech/lua.svg" width="96" height="26" alt="Lua">
           </div>
         </div>
         <div class="skills">
           <b>Backend</b>
           <div>
-            <img width="96" height="26" alt="Spring Boot" src="./assets/tech/springboot.svg" /><img
-              width="96"
-              height="26"
-              alt="MyBatis"
-              src="./assets/tech/mybatis.svg"
-            />
+            <img src="./assets/tech/springboot.svg" width="96" height="26" alt="Spring Boot">
+            <img src="./assets/tech/spring.svg" width="96" height="26" alt="Spring MVC">
+            <img src="./assets/tech/mybatis.svg" width="96" height="26" alt="MyBatis">
+            <img src="./assets/tech/mybatis-plus.svg" width="96" height="26" alt="MyBatis-Plus">
+            <img src="./assets/tech/springsecurity.svg" width="96" height="26" alt="Spring Security">
           </div>
         </div>
         <div class="skills">
-          <b>Data stores</b>
+          <b>Data &amp; caching</b>
           <div>
-            <img width="96" height="26" alt="MySQL" src="./assets/tech/mysql.svg" /><img
-              width="96"
-              height="26"
-              alt="PostgreSQL"
-              src="./assets/tech/postgresql.svg"
-            /><img width="96" height="26" alt="Redis" src="./assets/tech/redis.svg" /><img
-              width="96"
-              height="26"
-              alt="SQLite"
-              src="./assets/tech/sqlite.svg"
-            />
+            <img src="./assets/tech/mysql.svg" width="96" height="26" alt="MySQL">
+            <img src="./assets/tech/postgresql.svg" width="96" height="26" alt="PostgreSQL">
+            <img src="./assets/tech/sqlite.svg" width="96" height="26" alt="SQLite">
+            <img src="./assets/tech/redis.svg" width="96" height="26" alt="Redis">
+            <img src="./assets/tech/redisson.svg" width="96" height="26" alt="Redisson">
+            <img src="./assets/tech/caffeine.svg" width="96" height="26" alt="Caffeine">
           </div>
         </div>
-        <!-- 消息中间件与数据库分开展示。 -->
         <div class="skills">
           <b>Messaging</b>
           <div>
-            <img width="96" height="26" alt="RabbitMQ" src="./assets/tech/rabbitmq.svg" /><img
-              width="96"
-              height="26"
-              alt="Apache Kafka"
-              src="./assets/tech/apachekafka.svg"
-            />
+            <img src="./assets/tech/rabbitmq.svg" width="96" height="26" alt="RabbitMQ">
+            <img src="./assets/tech/apachekafka.svg" width="96" height="26" alt="Apache Kafka">
+            <img src="./assets/tech/redisstreams.svg" width="96" height="26" alt="Redis Streams">
+            <img src="./assets/tech/websocket.svg" width="96" height="26" alt="WebSocket">
           </div>
         </div>
         <div class="skills">
           <b>Frontend</b>
           <div>
-            <img width="96" height="26" alt="HTML" src="./assets/tech/html.svg" /><img
-              width="96"
-              height="26"
-              alt="CSS"
-              src="./assets/tech/css.svg"
-            /><img width="96" height="26" alt="React" src="./assets/tech/react.svg" /><img
-              width="96"
-              height="26"
-              alt="Vue.js"
-              src="./assets/tech/vuedotjs.svg"
-            /><img width="96" height="26" alt="Vite" src="./assets/tech/vite.svg" /><img
-              width="96"
-              height="26"
-              alt="uni-app"
-              src="./assets/tech/uni-app.svg"
-            />
+            <img src="./assets/tech/html.svg" width="96" height="26" alt="HTML">
+            <img src="./assets/tech/css.svg" width="96" height="26" alt="CSS">
+            <img src="./assets/tech/react.svg" width="96" height="26" alt="React">
+            <img src="./assets/tech/vuedotjs.svg" width="96" height="26" alt="Vue.js">
+            <img src="./assets/tech/vite.svg" width="96" height="26" alt="Vite">
+            <img src="./assets/tech/tailwindcss.svg" width="96" height="26" alt="Tailwind CSS">
           </div>
         </div>
         <div class="skills">
-          <b>Tools</b>
+          <b>Cross-platform</b>
           <div>
-            <img width="96" height="26" alt="Git" src="./assets/tech/git.svg" /><img
-              width="96"
-              height="26"
-              alt="Maven"
-              src="./assets/tech/apachemaven.svg"
-            /><img width="96" height="26" alt="Nginx" src="./assets/tech/nginx.svg" /><img
-              width="96"
-              height="26"
-              alt="Codex"
-              src="./assets/tech/codex.svg"
-            />
+            <img src="./assets/tech/taro.svg" width="96" height="26" alt="Taro">
+            <img src="./assets/tech/uni-app.svg" width="96" height="26" alt="uni-app">
+            <img src="./assets/tech/wechat.svg" width="96" height="26" alt="WeChat Mini Programs">
+          </div>
+        </div>
+        <div class="skills">
+          <b>Deployment &amp; operations</b>
+          <div>
+            <img src="./assets/tech/linux.svg" width="96" height="26" alt="Linux">
+            <img src="./assets/tech/docker.svg" width="96" height="26" alt="Docker">
+            <img src="./assets/tech/nginx.svg" width="96" height="26" alt="Nginx">
+            <img src="./assets/tech/githubactions.svg" width="96" height="26" alt="GitHub Actions">
           </div>
         </div>
       </section>
