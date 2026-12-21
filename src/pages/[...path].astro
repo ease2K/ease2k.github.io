@@ -1,0 +1,95 @@
+---
+import { blog, nav, routes, locale } from "../site";
+import Overview from "../components/Overview.astro";
+import Projects from "../components/Projects.astro";
+import Contests from "../components/Contests.astro";
+import Profile from "../components/Profile.astro";
+import Lab from "../components/Lab.astro";
+import "../style.css";
+import "../portfolio.css";
+
+export function getStaticPaths() {
+  return [false, true].flatMap((cn) =>
+    routes.map((page) => ({
+      params: { path: [cn ? "zh" : "", page].filter(Boolean).join("/") || undefined },
+      props: { cn, page },
+    })),
+  );
+}
+const { cn, page } = Astro.props;
+const { name, t, url, copy } = locale(cn);
+const title = (page ? name(page) : t("AI 全栈开发者", "AI Full-Stack Developer")) + " · ease2K";
+const canonical = new URL(url(page), Astro.site);
+const description = (page ? name(page) + " · " : "") + copy.bio;
+---
+
+<!doctype html>
+<html lang={cn ? "zh-CN" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(url(page, false), Astro.site)} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL(url(page, true), Astro.site)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/assets/E-Code-B.png", Astro.site)} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/assets/ease2k-logo.png" />
+    <script is:inline>
+      // 在首帧前恢复配色，避免深色模式闪白。
+      try {
+        const mode = localStorage.getItem("theme");
+        document.documentElement.dataset.theme =
+          mode === "dark" || (mode !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)
+            ? "dark"
+            : "light";
+      } catch {}
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">
+      {t("跳到正文", "Skip to content")}
+    </a>
+    <header>
+      <a class="identity" href={url("")}>
+        <img src="/assets/E-Code-B.png" width="32" height="32" alt="" />
+        <b>ease2K</b>
+      </a>
+      <nav aria-label={t("主导航", "Main navigation")}>
+        {nav.map((key) => (
+          <a
+            href={url(key)}
+            aria-current={
+              page.split("/")[0] === key || (page === "resume" && key === "about") ? "page" : undefined
+            }
+          >
+            {name(key)}
+          </a>
+        ))}
+        <a href={blog}>{t("博客", "Blog")} ↗</a>
+      </nav>
+      <a id="language" href={url(page, !cn)} hreflang={cn ? "en" : "zh-CN"}>
+        {cn ? "English" : "中文"}
+      </a>
+      <button id="theme" aria-label={t("切换主题", "Switch theme")}>
+        ☾
+      </button>
+    </header>
+    <main id="main">
+      {!page && <Overview cn={cn} />}
+      {page.startsWith("projects") && <Projects cn={cn} page={page} />}
+      {page === "cp" && <Contests cn={cn} />}
+      {["about", "resume"].includes(page) && <Profile cn={cn} resume={page === "resume"} />}
+      {page.startsWith("lab") && <Lab cn={cn} page={page} />}
+    </main>
+    <footer>
+      {t("武汉 · 天津", "Wuhan · Tianjin")}
+      <a href="#top">{t("回到顶部", "Back to top")} ↑</a>
+    </footer>
+    <script is:inline src="/theme.js?v=6"></script>
+  </body>
+</html>

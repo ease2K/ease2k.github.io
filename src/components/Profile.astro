@@ -1,0 +1,141 @@
+---
+import Awards from "./Awards.astro";
+import { locale, slugs, blog } from "../site";
+const { cn, resume } = Astro.props;
+const { copy, t, name, url } = locale(cn);
+const milestones = [
+  [
+    t("算法竞赛", "Programming Contests"),
+    t(
+      "从华中农业大学新生赛开始，用 C++ 参加校赛、ICPC 和 CCPC。",
+      "I started with the HZAU freshman contest and went on to compete in ICPC and CCPC using C++.",
+    ),
+  ],
+  [
+    t("个人博客", "Personal blog"),
+    t(
+      "将博客后端从 Node.js 迁至 Spring Boot，开发编辑器与全文搜索功能，负责部署和维护。",
+      "I migrated my blog from Node.js to Spring Boot and built the editor, search and release process.",
+    ),
+  ],
+  [
+    "Review + Takeout",
+    t(
+      "用两个独立项目练习商铺检索、优惠券、点餐和订单处理。",
+      "I built two apps to explore local search, vouchers, ordering and fulfillment.",
+    ),
+  ],
+  [
+    "ease2k-Life",
+    t(
+      "整合点评和外卖系统，重点解决多商户数据隔离与库存一致性问题。",
+      "I combined the apps and now work on tenant isolation, inventory consistency and system design.",
+    ),
+  ],
+];
+---
+
+<div class:list={["profile", { resume }]}>
+  <h1>{resume ? "ease2K" : t("关于我", "About me")}</h1>
+  {resume ? (
+    <p>
+      {t(
+        "华中农业大学 · 计算机科学与技术 · Java 后端与全栈开发",
+        "Huazhong Agricultural University · Computer Science and Technology · Java & full-stack development",
+      )}
+    </p>
+  ) : (
+    <p>{copy.bio}</p>
+  )}
+  <nav id="contact">
+    <a href="mailto:eas1ng@outlook.com">eas1ng@outlook.com</a>
+    <a href="https://github.com/ease2K">github.com/ease2K</a>
+    <a href={blog}>eas1ng-ease2k.cn</a>
+  </nav>
+  {resume ? (
+    <>
+      <div class="actions">
+        <button id="print">{t("打印", "Print")}</button>
+        <a href={"/ease2K-" + (cn ? "zh" : "en") + ".pdf"} download>
+          {t("下载简历", "Download résumé")} ↓ PDF
+        </a>
+      </div>
+      <section>
+        <h2>{t("技术能力", "Skills")}</h2>
+        <p>
+          Java · Spring Boot · MyBatis · MySQL · PostgreSQL · Redis · Lua · React · TypeScript · C++ · Linux ·
+          Nginx · GitHub Actions
+        </p>
+      </section>
+      <section>
+        <h2>{t("项目经历", "Projects")}</h2>
+        {copy.projects.slice(0, 2).map((p, i) => (
+          <div class="note">
+            <h3>
+              <a href={url(slugs[i])}>{p.name} ↗</a>
+            </h3>
+            <p>{p.summary}</p>
+            <p>
+              {i
+                ? t(
+                    "用公开快照统一文章列表、详情和搜索的可见性。维护基于 GitHub Actions 的构建与测试流程。",
+                    "Kept list, detail and search visibility consistent with a shared public snapshot. Maintained builds and tests in GitHub Actions.",
+                  )
+                : t(
+                    "用 Redis Lua 预留优惠券库存，Redis Streams 异步处理订单，通过 MySQL 视图隔离门店数据。",
+                    "Reserved voucher stock with Redis Lua, processed orders with Redis Streams and isolated store data using MySQL views.",
+                  )}
+            </p>
+          </div>
+        ))}
+      </section>
+      <Awards cn={cn} />
+      <a href={url("cp")}>{t("完整竞赛经历", "All contests")} →</a>
+    </>
+  ) : (
+    <>
+      <a class="more" href={url("resume")}>
+        {name("resume")} →
+      </a>
+      <section>
+        <h2>{t("从竞赛到全栈", "From contests to full-stack development")}</h2>
+        <ol class="timeline">
+          {milestones.map(([title, text]) => (
+            <li>
+              <h3>{title}</h3>
+              {text}
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section>
+        <h2>{t("开发环境与兴趣", "Tools and interests")}</h2>
+        <p>
+          {t(
+            "主要在 macOS 上使用 IntelliJ IDEA 开发 Java 项目，通过 Git 和 GitHub Actions 管理版本与构建。近期关注 AI 辅助开发与测试，业余爱好是赛车。",
+            "I write Java in IntelliJ IDEA on a Mac and use Git and GitHub Actions for version control and builds. I’m exploring AI-assisted development and testing. Outside programming, I follow motorsport.",
+          )}
+        </p>
+      </section>
+      <section id="stack">
+        <h2>
+          <i aria-hidden="true">⌘</i>
+          {t("技术栈", "Tech stack")}
+        </h2>
+        {copy.skills.map((group) => (
+          <div class="skills">
+            <b>{group.group}</b>
+            <div>
+              {group.items.map(([label, file]) => (
+                <img loading="lazy" src={"/assets/tech/" + file} width="96" height="26" alt={label} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+    </>
+  )}
+</div>
+<script>
+  document.getElementById("print")?.addEventListener("click", () => window.print());
+</script>

@@ -1,0 +1,236 @@
+---
+import ProjectLinks from "./ProjectLinks.astro";
+import { locale, slugs } from "../site";
+const { cn, page } = Astro.props;
+const { name, t, url, copy } = locale(cn);
+const index = slugs.indexOf(page);
+const current = copy.projects[index];
+const detail = [
+  [
+    [
+      t("从两个系统到一个账号", "One account across two systems"),
+      t(
+        "点评网站、点餐 H5 和管理后台使用同一个 Spring Boot 进程。点评和外卖分别管理 MySQL 数据源，每个模块只提交自己的本地事务。",
+        "The review site, ordering app and admin console use one Spring Boot process. Reviews and delivery have separate MySQL data sources and local transactions.",
+      ),
+    ],
+    [
+      t("门店数据隔离", "Store-level data isolation"),
+      t(
+        "服务端把当前门店绑定到数据库连接，MySQL 视图限制读写范围。平台管理员的跨店操作另记审计日志。",
+        "The server binds the store context to the database connection. MySQL views constrain reads and writes. Platform operations across stores have an audit trail.",
+      ),
+    ],
+    [
+      t("优惠券库存预留", "Voucher reservations"),
+      t(
+        "Lua 在一次操作内检查资格和库存并预扣。Redis Streams 把预留结果交给消费者创建订单。预留成功与订单写入是两个阶段。",
+        "A Lua script checks eligibility and stock and reserves a voucher atomically. A Redis Streams consumer then creates the order. The reservation and the database write are separate steps.",
+      ),
+    ],
+    [
+      t("订单取消与库存回补", "Cancellations and stock restoration"),
+      t(
+        "外卖满减券在结算时锁定，支付后核销。订单取消、商家拒单或超时未支付时返券，商品库存按实际预留量回补。",
+        "Checkout locks the delivery coupon and payment redeems it. Cancellation, rejection or a payment timeout returns the coupon. Inventory is restored according to the actual reservation.",
+      ),
+    ],
+  ],
+  [
+    [
+      t("从 Node.js 迁到 Java", "Moving from Node.js to Java"),
+      t(
+        "内容接口迁至 Spring Boot，编辑器和阅读页面沿用 React。文章和修订记录存入 PostgreSQL，工作台可以从历史版本恢复草稿。",
+        "The content API moved to Spring Boot while the editor and reading views stayed in React. PostgreSQL stores articles and revisions so the editor can recover an earlier draft.",
+      ),
+    ],
+    [
+      t("文章可见性与搜索缓存", "Article visibility and search caching"),
+      t(
+        "列表、详情和搜索读取同一份公开快照。发布状态变化后，搜索缓存键随快照变化，后来的请求不会复用旧结果。",
+        "The index, detail views and search use one public snapshot. A visibility change rotates the search cache key so new requests do not reuse old results.",
+      ),
+    ],
+    [
+      t("从提交到上线", "Shipping a change"),
+      t(
+        "合并后将 JAR 与带哈希的前端资源一起打包。Nginx 提供静态文件，Spring Boot 响应页面与接口。发布时核对文件摘要和健康状态，并保留旧版本。",
+        "Each release bundles the JAR and hashed frontend assets. Nginx serves static files and Spring Boot handles pages and APIs. Release checks cover file integrity and service health. The previous version remains available for rollback.",
+      ),
+    ],
+  ],
+  [
+    [
+      t("商铺检索与点赞排序", "Location search and like ordering"),
+      t(
+        "找附近商铺按地理位置查询，用 GEO。查看一篇笔记的点赞顺序按时间查询，用有序集合。两者各自匹配页面需要的排序方式。",
+        "GEO supports location-based shop searches. A sorted set orders likes by time. Each structure matches the ordering needed by the page.",
+      ),
+    ],
+  ],
+  [
+    [
+      t("同一份购物袋提交两次", "Submitting a cart twice"),
+      t(
+        "后端重新核价并处理重复提交。迁到多门店后，购物袋和库存都要区分门店，取消订单时也要回补到正确的店。",
+        "The server recalculates prices and guards against repeated submissions. In the multi-store version, carts and inventory are scoped by store, including when a cancellation restores stock.",
+      ),
+    ],
+  ],
+];
+const flows = [
+  [],
+  ["React", "Nginx", "Spring Boot", "PostgreSQL + Redis"],
+  [t("选定城市", "Select city"), "Redis GEO", t("附近商铺", "Nearby shops")],
+  [
+    t("购物袋", "Cart"),
+    t("服务端核价", "Server pricing"),
+    t("模拟支付", "Simulated payment"),
+    t("商家接单", "Acceptance"),
+  ],
+];
+---
+
+{index < 0 ? (
+  <>
+    <h1>{name("projects")}</h1>
+    <div class="filters" role="group" aria-label={t("项目状态", "Project status")}>
+      {[t("全部", "All"), t("持续开发", "Active"), t("历史项目", "Archive")].map((label, i) => (
+        <button data-filter={i} aria-pressed={i === 0}>
+          {label}
+        </button>
+      ))}
+    </div>
+    <section class="projects listing">
+      {copy.projects.map((p, i) => (
+        <article data-kind={i < 2 ? 1 : 2}>
+          <h2>
+            <a href={url(slugs[i])}>{p.name} →</a>
+            <small>
+              {i < 2
+                ? t("持续开发", "Active")
+                : i === 2
+                  ? t("已停更", "Retired")
+                  : t("仅维护", "Maintenance")}
+            </small>
+          </h2>
+          <p>{p.summary}</p>
+          <ProjectLinks project={p} />
+        </article>
+      ))}
+    </section>
+  </>
+) : (
+  <>
+    <a href={url("projects")}>← {name("projects")}</a>
+    <h1>{current.name}</h1>
+    <div class="projects detail">
+      <article>
+        {current.status && <span class="project-status">{current.status}</span>}
+        <p>{current.summary}</p>
+        {current.features.length > 0 && (
+          <ul>
+            {current.features.map(([label, text]) => (
+              <li>
+                <b>{label}</b>　{text}
+              </li>
+            ))}
+          </ul>
+        )}
+        {current.extra.map((text) => (
+          <p>{text}</p>
+        ))}
+        <ProjectLinks project={current} />
+      </article>
+    </div>
+    {index < 2 && (
+      <figure>
+        <img
+          src={index ? "/assets/blog.png" : "/assets/life.png"}
+          alt={index ? t("博客首页", "Blog home") : t("Life 更新日志", "Life changelog")}
+          width="1280"
+          height="800"
+        />
+        <figcaption>
+          {index
+            ? t("博客首页 · 文章和项目入口", "Blog home · Writing and projects")
+            : t("Life 更新日志 · 按角色记录变化", "Life changelog · Updates by role")}
+        </figcaption>
+      </figure>
+    )}
+    <section>
+      <h2>{t("系统设计", "System design")}</h2>
+      {index === 0 ? (
+        <figure class="architecture">
+          <div>
+            {(cn ? ["点评网站", "点餐 H5", "管理后台"] : ["Review web", "Ordering H5", "Admin"]).map(
+              (text) => (
+                <b>{text}</b>
+              ),
+            )}
+          </div>
+          <strong>LifeApplication · Spring Boot</strong>
+          <div>
+            {(cn ? ["用户", "商户", "营销"] : ["Users", "Merchants", "Marketing"]).map((text) => (
+              <b>{text}</b>
+            ))}
+          </div>
+          <div>
+            <b>Review · MySQL</b>
+            <b>Redis</b>
+            <b>Takeout · MySQL</b>
+          </div>
+          <figcaption>
+            {t("两个业务库独立提交事务，共用 Redis。", "Separate database transactions with shared Redis.")}
+          </figcaption>
+        </figure>
+      ) : (
+        <ol class="flow">
+          {flows[index].map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+      )}
+      {detail[index].map(([label, body]) => (
+        <div class="note">
+          <h3>{label}</h3>
+          <p>{body}</p>
+        </div>
+      ))}
+    </section>
+    {!index && (
+      <section>
+        <h2>{t("项目演进", "Project history")}</h2>
+        <ol class="flow">
+          <li>
+            <a href={url(slugs[2])}>Review</a> + <a href={url(slugs[3])}>Takeout</a>
+          </li>
+          <li>ease2k-Life</li>
+        </ol>
+        <h2>{t("订单流转", "Order lifecycle")}</h2>
+        <ol class="flow">
+          {(cn
+            ? ["待支付", "待接单", "已接单", "配送中", "已完成"]
+            : ["Unpaid", "Paid", "Accepted", "In transit", "Delivered"]
+          ).map((s) => (
+            <li>{s}</li>
+          ))}
+        </ol>
+        <a href={url("lab/vouchers")}>{t("在实验室模拟抢券", "Run a voucher simulation")} →</a>
+      </section>
+    )}
+    <a class="more" href={url(slugs[index >= 2 ? 0 : index + 1])}>
+      {t("继续阅读", "Next project")} · {name(slugs[index >= 2 ? 0 : index + 1])} →
+    </a>
+  </>
+)}
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  for (const button of filters)
+    button.onclick = () => {
+      for (const item of filters) item.setAttribute("aria-pressed", String(item === button));
+      for (const row of document.querySelectorAll<HTMLElement>("[data-kind]")) {
+        row.hidden = button.dataset.filter !== "0" && button.dataset.filter !== row.dataset.kind;
+      }
+    };
+</script>

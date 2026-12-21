@@ -1,0 +1,97 @@
+---
+import Awards from "./Awards.astro";
+import { locale, slugs, blog } from "../site";
+import { days } from "../data/feed.json";
+import Posts from "./Posts.astro";
+const { cn } = Astro.props;
+const { copy, t, url, name } = locale(cn);
+---
+
+<h1 class="banner">
+  <img src="/assets/header.svg" width="1080" height="240" alt="Hi, I’m ease2K" />
+</h1>
+<div class="intro" id="about">
+  <div class="role">
+    <b>{copy.role}</b>
+    <span>·</span>
+    {copy.former}
+  </div>
+  <div class="focus-points">
+    {copy.focus.map((text) => (
+      <span>{text}</span>
+    ))}
+  </div>
+  <p>{copy.bio}</p>
+  <nav id="contact">
+    <a href="https://github.com/ease2K">GitHub ↗</a>
+    <a href={blog}>{t("个人博客", "Blog")} ↗</a>
+    <a href="mailto:eas1ng@outlook.com">Mail</a>
+    <a href={url("resume")}>{name("resume")} →</a>
+  </nav>
+</div>
+<section class="projects" id="projects">
+  <h2>
+    <i aria-hidden="true">&lt;/&gt;</i>
+    {t("精选项目", "Featured projects")}
+    <a href={url("projects")}>{t("全部项目", "All projects")} →</a>
+  </h2>
+  {copy.projects.slice(0, 2).map((p, i) => (
+    <article class="feature">
+      <div>
+        <h3>
+          <a href={url(slugs[i])}>
+            {p.name} <span aria-hidden="true">↗</span>
+          </a>
+        </h3>
+        <p>{p.summary}</p>
+        <small>{i ? "Spring Boot · PostgreSQL · React" : "Spring Boot · MySQL · Redis"}</small>
+      </div>
+      <a href={url(slugs[i])} aria-label={p.name}>
+        <img
+          loading="lazy"
+          src={i ? "/assets/blog.png" : "/assets/life.png"}
+          alt={i ? t("博客首页", "Blog home") : t("Life 更新日志", "Life changelog")}
+          width="1280"
+          height="800"
+        />
+      </a>
+    </article>
+  ))}
+</section>
+<section id="stack">
+  <h2>
+    {t("正在开发", "In progress")}
+    <a href={url("about") + "#stack"}>{t("技术栈", "Tech stack")} →</a>
+  </h2>
+  <p>
+    {t(
+      "ease2k-Life 当前聚焦多门店库存管理与优惠券核销。",
+      "Current work on ease2k-Life focuses on multi-store inventory and coupon redemption.",
+    )}{" "}
+    <a href={url("lab/vouchers")}>{t("抢券模拟", "Voucher simulator")} →</a>
+  </p>
+</section>
+<Posts cn={cn} />
+<Awards cn={cn}>
+  <a class="more" href={url("cp")}>
+    {t("全部赛事与 Rating 曲线", "See all contests and ratings")} →
+  </a>
+</Awards>
+<section>
+  <h2>
+    {t("GitHub 贡献", "GitHub contributions")}
+    <a href="https://github.com/ease2K">@ease2K ↗</a>
+  </h2>
+  <div
+    class="heat"
+    role="img"
+    aria-label={t("近一年 GitHub 贡献等级", "GitHub contribution levels over the past year")}
+  >
+    {days.map(([day, level]) => (
+      <span data-level={level} title={day + " · " + level + "/4"}></span>
+    ))}
+  </div>
+  <small>
+    {days[0][0]} — {days.at(-1)?.[0]} · {t("颜色越深，贡献越多", "Darker cells indicate more contributions")}
+  </small>
+</section>
