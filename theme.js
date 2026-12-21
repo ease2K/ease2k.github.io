@@ -5,6 +5,7 @@ const moon = themeButton.innerHTML;
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
 const isChinese = document.documentElement.lang.toLowerCase().startsWith("zh");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let currentMode = "auto";
 
 function applyTheme(mode) {
@@ -23,7 +24,27 @@ function applyTheme(mode) {
 
 themeButton.addEventListener("click", () => {
   const mode = currentMode === "auto" ? "light" : currentMode === "light" ? "dark" : "auto";
-  applyTheme(mode);
+  // 先记录选择，避免快速连按时旧快照覆盖最新模式。
+  currentMode = mode;
+  // 自动模式可能和手动模式同色，此时只更新按钮。
+  const dark = mode === "dark" || (mode === "auto" && systemTheme.matches);
+  if (document.startViewTransition && !reducedMotion.matches &&
+      dark !== (document.documentElement.dataset.theme === "dark")) {
+    const rect = themeButton.getBoundingClientRect();
+    document.documentElement.style.setProperty("--origin", `${rect.x + rect.width / 2}px ${rect.y + rect.height / 2}px`);
+    const root = document.documentElement;
+    root.dataset.switching = mode;
+    const transition = document.startViewTransition(() => applyTheme(currentMode));
+    // 连续切换时浏览器会取消上一帧快照，主题更新仍会执行。
+    transition.ready.catch(error => {
+      if (error.name !== "AbortError") throw error;
+    });
+    transition.finished.then(() => {
+      if (root.dataset.switching === mode) delete root.dataset.switching;
+    });
+  } else {
+    applyTheme(mode);
+  }
   try {
     localStorage.setItem("theme", mode);
   } catch {
@@ -44,4 +65,38 @@ try {
 } catch {
   // 存储不可用时仍然按系统主题显示。
   applyTheme("auto");
+}
+
+// 滚出视口或切换标签页后暂停天空动画。
+const banner = document.querySelector("h1");
+let inView = true;
+function updateSky() {
+  banner.toggleAttribute("data-paused", document.hidden || !inView);
+}
+document.addEventListener("visibilitychange", updateSky);
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    updateSky();
+  }).observe(banner);
+}
+
+const hover = matchMedia("(hover: hover) and (pointer: fine)");
+for (const project of document.querySelectorAll(".projects article")) {
+  project.addEventListener("pointermove", event => {
+    if (reducedMotion.matches || !hover.matches) return;
+    const rect = project.getBoundingClientRect();
+    project.style.setProperty("--x", `${event.clientX - rect.left}px`);
+    project.style.setProperty("--y", `${event.clientY - rect.top}px`);
+  });
+}
+
+// 只在链接范围内轻微跟随，移出后由 CSS 复位。
+for (const link of document.querySelectorAll("#contact a")) {
+  link.addEventListener("pointermove", event => {
+    if (reducedMotion.matches || !hover.matches) return;
+    const rect = link.getBoundingClientRect();
+    link.style.setProperty("--pull-x", `${(event.clientX - rect.left - rect.width / 2) * .08}px`);
+    link.style.setProperty("--pull-y", `${(event.clientY - rect.top - rect.height / 2) * .14}px`);
+  });
 }
