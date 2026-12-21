@@ -1,0 +1,22 @@
+---
+import { blog, locale } from "../site";
+import { articles } from "../data/feed.json";
+const { cn, cp = false } = Astro.props;
+const { t } = locale(cn);
+const posts = cp ? articles.filter((p) => p.cp) : articles.slice(0, 3);
+---
+
+<section>
+  <h2>
+    {cp ? t("算法笔记", "Algorithm notes") : t("最新文章", "Latest writing")}
+    <a href={blog + (cp ? "/competitions" : "/articles")}>{t("查看全部", "All posts")} ↗</a>
+  </h2>
+  {posts.map((post) => (
+    <a class="post" href={blog + "/entry/" + post.id + (cn ? "" : "?lang=en")}>
+      <time datetime={post.date}>
+        {new Date(post.date).toLocaleDateString("sv-SE", { timeZone: "Asia/Shanghai" })}
+      </time>
+      <span class="post-title">{cn ? post.title : post.enTitle || post.title + " (中文)"} <span aria-hidden="true">↗</span></span>
+    </a>
+  ))}
+</section>

@@ -1,0 +1,20 @@
+---
+import type data from "../data/en.json";
+interface Props {
+  project: (typeof data.projects)[number];
+}
+const { project } = Astro.props;
+---
+
+<div class="project-stack">
+  {project.stack.map((tool) => (
+    <span>{tool}</span>
+  ))}
+</div>
+<div class="project-links">
+  {project.links.map(([text, href]) => (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {text}
+    </a>
+  ))}
+</div>

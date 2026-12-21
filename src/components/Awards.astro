@@ -1,0 +1,48 @@
+---
+import { locale } from "../site";
+const { cn, full = false } = Astro.props;
+const { t, copy } = locale(cn);
+// 只显示有记录的日期，缺少比赛日的条目保留到月份。
+const months = ["2026-05", "2026-08", "2026-02", "2026-04", "2025-12"];
+const records = copy.results
+  .map(([title, result], i) => ({ title, result, date: months[i] }))
+  .sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<section id="contests">
+  <h2>
+    <i aria-hidden="true">☆</i>
+    {full ? t("获奖与参赛经历", "Awards and contests") : t("算法竞赛", "Programming Contests")}
+  </h2>
+  {copy.awards.map((award) => (
+    <div class="award">
+      <b>{award.title}</b>
+      <em>
+        {award.medals.map((m) => (
+          <span>{m}</span>
+        ))}
+      </em>
+    </div>
+  ))}
+  {full && (
+    <details id="records" open>
+      <summary>{t("其他 5 项获奖记录与 4 次参赛经历", "5 more awards and 4 other contests")}</summary>
+      <ol class="timeline">
+        {records.map((r) => (
+          <li>
+            <time>{r.date}</time>
+            <h3>{r.title}</h3>
+            {r.result}
+          </li>
+        ))}
+      </ol>
+      <h3>{t("其他参赛经历", "Other contests")}</h3>
+      <ul>
+        {copy.other.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </details>
+  )}
+  <slot />
+</section>

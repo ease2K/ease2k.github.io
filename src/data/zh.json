@@ -1,0 +1,380 @@
+{
+  "bio": "华中农业大学计算机科学与技术专业在读，专注 Java 后端与全栈开发。曾使用 C++ 参加 ICPC 和 CCPC，个人博客记录项目实践与技术笔记。",
+  "role": "AI 全栈开发者",
+  "former": "曾是算法竞赛选手",
+  "focus": [
+    "Java 后端",
+    "React 前端",
+    "算法竞赛"
+  ],
+  "skills": [
+    {
+      "group": "编程语言",
+      "items": [
+        [
+          "Java",
+          "java.svg"
+        ],
+        [
+          "C++",
+          "cplusplus.svg"
+        ],
+        [
+          "TypeScript",
+          "typescript.svg"
+        ],
+        [
+          "JavaScript",
+          "javascript.svg"
+        ],
+        [
+          "Python",
+          "python.svg"
+        ],
+        [
+          "Lua",
+          "lua.svg"
+        ]
+      ]
+    },
+    {
+      "group": "后端开发",
+      "items": [
+        [
+          "Spring Boot",
+          "springboot.svg"
+        ],
+        [
+          "Spring MVC",
+          "spring.svg"
+        ],
+        [
+          "MyBatis",
+          "mybatis.svg"
+        ],
+        [
+          "MyBatis-Plus",
+          "mybatis-plus.svg"
+        ],
+        [
+          "Spring Security",
+          "springsecurity.svg"
+        ]
+      ]
+    },
+    {
+      "group": "数据库与缓存",
+      "items": [
+        [
+          "MySQL",
+          "mysql.svg"
+        ],
+        [
+          "PostgreSQL",
+          "postgresql.svg"
+        ],
+        [
+          "SQLite",
+          "sqlite.svg"
+        ],
+        [
+          "Redis",
+          "redis.svg"
+        ],
+        [
+          "Redisson",
+          "redisson.svg"
+        ],
+        [
+          "Caffeine",
+          "caffeine.svg"
+        ]
+      ]
+    },
+    {
+      "group": "消息与通信",
+      "items": [
+        [
+          "RabbitMQ",
+          "rabbitmq.svg"
+        ],
+        [
+          "Apache Kafka",
+          "apachekafka.svg"
+        ],
+        [
+          "Redis Streams",
+          "redisstreams.svg"
+        ],
+        [
+          "WebSocket",
+          "websocket.svg"
+        ]
+      ]
+    },
+    {
+      "group": "前端开发",
+      "items": [
+        [
+          "HTML",
+          "html.svg"
+        ],
+        [
+          "CSS",
+          "css.svg"
+        ],
+        [
+          "React",
+          "react.svg"
+        ],
+        [
+          "Vue.js",
+          "vuedotjs.svg"
+        ],
+        [
+          "Vite",
+          "vite.svg"
+        ],
+        [
+          "Tailwind CSS",
+          "tailwindcss.svg"
+        ]
+      ]
+    },
+    {
+      "group": "跨端开发",
+      "items": [
+        [
+          "Taro",
+          "taro.svg"
+        ],
+        [
+          "uni-app",
+          "uni-app.svg"
+        ],
+        [
+          "微信小程序",
+          "wechat.svg"
+        ]
+      ]
+    },
+    {
+      "group": "部署与运维",
+      "items": [
+        [
+          "Linux",
+          "linux.svg"
+        ],
+        [
+          "Docker",
+          "docker.svg"
+        ],
+        [
+          "Nginx",
+          "nginx.svg"
+        ],
+        [
+          "GitHub Actions",
+          "githubactions.svg"
+        ]
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "title": "2026 年 CCPC 中国大学生程序设计竞赛全国邀请赛（秦皇岛）",
+      "medals": [
+        "🥈 银奖"
+      ]
+    },
+    {
+      "title": "2026 年辽宁省大学生程序设计竞赛暨 ICPC 国际大学生程序设计竞赛（辽宁省赛）",
+      "medals": [
+        "🥉 铜奖",
+        "⚡ 最快解题奖"
+      ]
+    }
+  ],
+  "results": [
+    [
+      "2026 年中国高校计算机大赛—团体程序设计天梯赛（湖北省“华山论剑”组）",
+      "团队三等奖（华农二队）"
+    ],
+    [
+      "2026 年第九届牛客暑期多校训练营",
+      "三等奖"
+    ],
+    [
+      "2026 年第九届牛客寒假算法基础集训营",
+      "二等奖"
+    ],
+    [
+      "华中农业大学第十五届程序设计竞赛（2026）",
+      "三等奖"
+    ],
+    [
+      "华中农业大学第十五届程序设计竞赛新生赛（2025）",
+      "二等奖"
+    ]
+  ],
+  "other": [
+    "2026 年 ICPC 国际大学生程序设计竞赛全国邀请赛（沈阳） · 185th",
+    "第 51 届 ICPC 国际大学生程序设计竞赛亚洲区域赛（西安） · 310th",
+    "第 51 届 ICPC 国际大学生程序设计竞赛亚洲区域赛（沈阳） · 291st",
+    "第 12 届 CCPC 中国大学生程序设计竞赛（厦门） · 187th"
+  ],
+  "projects": [
+    {
+      "name": "ease2k-Life",
+      "summary": "多商户本地生活平台，整合 Review 的探店社区和 Takeout 的点餐系统。顾客使用同一账号即可浏览探店笔记、点餐和查询订单。",
+      "extra": [],
+      "features": [
+        [
+          "城市探店",
+          "切换城市，按距离找店，发布图文笔记、回复评论，查看点赞排行。"
+        ],
+        [
+          "优惠券秒杀",
+          "Lua 检查库存和购买记录，限制每人每券一单。预扣库存后，通过 Redis Streams 异步处理订单。"
+        ],
+        [
+          "在线点餐",
+          "各店共用账号和地址簿，购物袋按店保存。顾客可以选口味、搭套餐、模拟支付并跟踪配送。"
+        ],
+        [
+          "商家经营",
+          "店长管理菜单、库存和报表，按岗位分配接单、配送和退款权限。取消或拒单时，系统按实际预留量回补库存。"
+        ],
+        [
+          "平台管理",
+          "平台管理店长账号、启停外卖服务并审计跨店操作。MySQL 视图限制商家只能读写本店数据。"
+        ]
+      ],
+      "status": "",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "MyBatis-Plus",
+        "MySQL",
+        "Redis",
+        "Redisson",
+        "WebSocket",
+        "React",
+        "TypeScript",
+        "Taro"
+      ],
+      "links": [
+        [
+          "GitHub",
+          "https://github.com/ease2K/ease2k-Life-public"
+        ],
+        [
+          "开发指南",
+          "https://github.com/ease2K/ease2k-Life-public/blob/main/GUIDE.md"
+        ],
+        [
+          "项目介绍",
+          "https://eas1ng-ease2k.cn/entry/ease2k-life"
+        ]
+      ]
+    },
+    {
+      "name": "ease2k Blog",
+      "summary": "个人博客后端由 Node.js 迁至 Spring Boot，前端沿用 React。工作台支持 Markdown 草稿、图片管理和版本历史，读者可切换中英文、全文搜索或订阅 RSS。",
+      "extra": [
+        "文章和历史版本存入 PostgreSQL。首页、详情页和搜索索引共用一份公开快照，文章转为私有后，新的搜索请求会使用新的缓存键。"
+      ],
+      "features": [],
+      "status": "",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "MyBatis",
+        "PostgreSQL",
+        "Redis",
+        "Caffeine",
+        "React",
+        "TypeScript",
+        "Nginx"
+      ],
+      "links": [
+        [
+          "GitHub",
+          "https://github.com/ease2K/ease2k-blog-springboot-public"
+        ],
+        [
+          "在线访问",
+          "https://eas1ng-ease2k.cn/"
+        ],
+        [
+          "项目介绍",
+          "https://eas1ng-ease2k.cn/entry/personal-blog"
+        ],
+        [
+          "Node.js 旧版",
+          "https://github.com/ease2K/ease2k-blog-public"
+        ]
+      ]
+    },
+    {
+      "name": "ease2k-Review",
+      "summary": "城市探店与商铺点评系统。用 Redis GEO 查找附近商铺，用有序集合记录笔记点赞顺序，通过 Lua 和 Redisson 处理并发抢券。",
+      "extra": [
+        "独立版已停止常规维护，后续开发转至 ease2k-Life。"
+      ],
+      "features": [],
+      "status": "已停更",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "MyBatis-Plus",
+        "MySQL",
+        "Redis",
+        "Redisson",
+        "React",
+        "TypeScript"
+      ],
+      "links": [
+        [
+          "GitHub",
+          "https://github.com/ease2K/ease2k-Review-public"
+        ],
+        [
+          "项目介绍",
+          "https://eas1ng-ease2k.cn/entry/ease2k-review"
+        ]
+      ]
+    },
+    {
+      "name": "ease2k-Takeout",
+      "summary": "单店外卖系统，包含商家后台、H5 顾客端和微信小程序。服务端核价并防止重复下单，商家实时接单、跟踪配送、查看经营报表。",
+      "extra": [
+        "单店版仅修复安全问题和严重缺陷，新功能转至 ease2k-Life。"
+      ],
+      "features": [],
+      "status": "已停止功能更新",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "MyBatis",
+        "MySQL",
+        "Redis",
+        "RabbitMQ",
+        "Kafka",
+        "WebSocket",
+        "React",
+        "Taro"
+      ],
+      "links": [
+        [
+          "GitHub",
+          "https://github.com/ease2K/ease2k-Takeout-public"
+        ],
+        [
+          "项目介绍",
+          "https://eas1ng-ease2k.cn/entry/ease2k-sky-out"
+        ]
+      ]
+    }
+  ]
+}

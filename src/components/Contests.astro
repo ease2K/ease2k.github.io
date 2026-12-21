@@ -1,0 +1,88 @@
+---
+import Awards from "./Awards.astro";
+import { locale } from "../site";
+import { cf, ac } from "../data/feed.json";
+import Posts from "./Posts.astro";
+const { cn } = Astro.props;
+const { t, url } = locale(cn);
+const accounts = [
+  { label: "Codeforces", link: "https://codeforces.com/profile/ease2kk", points: cf },
+  { label: "AtCoder", link: "https://atcoder.jp/users/ease2k", points: ac },
+];
+---
+
+<h1>{t("算法竞赛", "Programming Contests")}</h1>
+<section class="charts">
+  {accounts.map(({ label, link, points }) => {
+    const peak = Math.max(...points.map((p) => p.rating));
+    const min = Math.min(...points.map((p) => p.rating));
+    const values = points.map((p, i) => ({
+      ...p,
+      x: 5 + (390 * i) / Math.max(1, points.length - 1),
+      y: 118 - (106 * (p.rating - min)) / Math.max(1, peak - min),
+    }));
+    const last = points[points.length - 1];
+    return (
+      <article>
+        <h2>
+          <a href={link}>{label} ↗</a>
+          <strong>{last.rating}</strong>
+        </h2>
+        <small>
+          {t("最高", "Peak")} {peak} · {points.length} {t("场计分赛", "rated contests")}
+        </small>
+        <svg viewBox="0 0 400 130" aria-label={label + " Rating"} role="group">
+          {[12, 65, 118].map((y) => (
+            <path d={"M0 " + y + "h400"} stroke="var(--line)" stroke-dasharray="4 4" />
+          ))}
+          <polyline
+            points={values.map((p) => p.x + "," + p.y).join(" ")}
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="2.5"
+          />
+          {values.map((p) => (
+            <circle
+              tabindex="0"
+              cx={p.x}
+              cy={p.y}
+              r="4"
+              data-point={p.date + " · " + p.rating + " · #" + p.rank + " · " + p.name}
+              aria-label={p.name + " " + p.rating}
+            >
+              <title>{p.date} · {p.rating}</title>
+            </circle>
+          ))}
+        </svg>
+        <div class="axis">
+          <time>{points[0].date}</time>
+          <time>{last.date}</time>
+        </div>
+        <output>
+          {last.date} · {last.rating} · #{last.rank} · {last.name}
+        </output>
+      </article>
+    );
+  })}
+</section>
+<Awards cn={cn} full />
+<section>
+  <h2>{t("算法实践", "Algorithms in practice")}</h2>
+  <nav class="other">
+    <a href={url("lab/sort")}>{t("比较排序", "Compare sorts")} →</a>
+    <a href={url("lab/path")}>BFS / DFS →</a>
+  </nav>
+</section>
+<Posts cn={cn} cp />
+<script>
+  // 同一组数据支持鼠标、触摸与键盘逐场查看。
+  for (const dot of document.querySelectorAll<SVGCircleElement>("[data-point]")) {
+    const show = () => {
+      const chart = dot.closest("article")!;
+      chart.querySelector("[data-current]")?.removeAttribute("data-current");
+      dot.setAttribute("data-current", "");
+      chart.querySelector("output")!.textContent = dot.dataset.point!;
+    };
+    for (const event of ["pointerenter", "focus", "click"]) dot.addEventListener(event, show);
+  }
+</script>

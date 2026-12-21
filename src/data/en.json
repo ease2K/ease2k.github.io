@@ -1,0 +1,380 @@
+{
+  "bio": "Computer Science and Technology student at Huazhong Agricultural University, focused on Java backends and full-stack development. Former ICPC and CCPC competitor. My blog covers engineering notes and project decisions.",
+  "role": "AI Full-Stack Developer",
+  "former": "Former Competitive Programmer",
+  "focus": [
+    "Java backend",
+    "React frontend",
+    "Competitive programming"
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        [
+          "Java",
+          "java.svg"
+        ],
+        [
+          "C++",
+          "cplusplus.svg"
+        ],
+        [
+          "TypeScript",
+          "typescript.svg"
+        ],
+        [
+          "JavaScript",
+          "javascript.svg"
+        ],
+        [
+          "Python",
+          "python.svg"
+        ],
+        [
+          "Lua",
+          "lua.svg"
+        ]
+      ]
+    },
+    {
+      "group": "Backend",
+      "items": [
+        [
+          "Spring Boot",
+          "springboot.svg"
+        ],
+        [
+          "Spring MVC",
+          "spring.svg"
+        ],
+        [
+          "MyBatis",
+          "mybatis.svg"
+        ],
+        [
+          "MyBatis-Plus",
+          "mybatis-plus.svg"
+        ],
+        [
+          "Spring Security",
+          "springsecurity.svg"
+        ]
+      ]
+    },
+    {
+      "group": "Data & caching",
+      "items": [
+        [
+          "MySQL",
+          "mysql.svg"
+        ],
+        [
+          "PostgreSQL",
+          "postgresql.svg"
+        ],
+        [
+          "SQLite",
+          "sqlite.svg"
+        ],
+        [
+          "Redis",
+          "redis.svg"
+        ],
+        [
+          "Redisson",
+          "redisson.svg"
+        ],
+        [
+          "Caffeine",
+          "caffeine.svg"
+        ]
+      ]
+    },
+    {
+      "group": "Messaging",
+      "items": [
+        [
+          "RabbitMQ",
+          "rabbitmq.svg"
+        ],
+        [
+          "Apache Kafka",
+          "apachekafka.svg"
+        ],
+        [
+          "Redis Streams",
+          "redisstreams.svg"
+        ],
+        [
+          "WebSocket",
+          "websocket.svg"
+        ]
+      ]
+    },
+    {
+      "group": "Frontend",
+      "items": [
+        [
+          "HTML",
+          "html.svg"
+        ],
+        [
+          "CSS",
+          "css.svg"
+        ],
+        [
+          "React",
+          "react.svg"
+        ],
+        [
+          "Vue.js",
+          "vuedotjs.svg"
+        ],
+        [
+          "Vite",
+          "vite.svg"
+        ],
+        [
+          "Tailwind CSS",
+          "tailwindcss.svg"
+        ]
+      ]
+    },
+    {
+      "group": "Cross-platform",
+      "items": [
+        [
+          "Taro",
+          "taro.svg"
+        ],
+        [
+          "uni-app",
+          "uni-app.svg"
+        ],
+        [
+          "WeChat Mini Programs",
+          "wechat.svg"
+        ]
+      ]
+    },
+    {
+      "group": "Deployment & operations",
+      "items": [
+        [
+          "Linux",
+          "linux.svg"
+        ],
+        [
+          "Docker",
+          "docker.svg"
+        ],
+        [
+          "Nginx",
+          "nginx.svg"
+        ],
+        [
+          "GitHub Actions",
+          "githubactions.svg"
+        ]
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "title": "2026 China Collegiate Programming Contest (CCPC) National Invitational (Qinhuangdao)",
+      "medals": [
+        "🥈 Silver Medal"
+      ]
+    },
+    {
+      "title": "2026 ICPC China Liaoning Provincial Programming Contest",
+      "medals": [
+        "🥉 Bronze Medal",
+        "⚡ Fastest Solve Award"
+      ]
+    }
+  ],
+  "results": [
+    [
+      "2026 China Collegiate Computing Contest: Group Programming Ladder Tournament (Hubei, Huashan Lunjian Division)",
+      "Third Prize, Team Award (HZAU Team 2)"
+    ],
+    [
+      "2026 9th Nowcoder Summer Multi-School Training Camp",
+      "Third Prize"
+    ],
+    [
+      "2026 9th Nowcoder Winter Algorithm Foundation Training Camp",
+      "Second Prize"
+    ],
+    [
+      "15th Huazhong Agricultural University Programming Contest (2026)",
+      "Third Prize"
+    ],
+    [
+      "15th Huazhong Agricultural University Programming Contest, Freshman Division (2025)",
+      "Second Prize"
+    ]
+  ],
+  "other": [
+    "2026 ICPC China Shenyang National Invitational Programming Contest · 185th",
+    "51st ICPC Asia Regional Contest (Xi'an) · 310th",
+    "51st ICPC Asia Regional Contest (Shenyang) · 291st",
+    "12th China Collegiate Programming Contest (CCPC), Xiamen Site · 187th"
+  ],
+  "projects": [
+    {
+      "name": "ease2k-Life",
+      "summary": "A multi-store platform combining Review and Takeout. Customers use one account to browse restaurant reviews, order meals and track deliveries.",
+      "extra": [],
+      "features": [
+        [
+          "Local discovery",
+          "Browse shops by city and distance, share photo reviews, reply to comments and see who liked a post first."
+        ],
+        [
+          "Flash vouchers",
+          "Lua checks stock and limits each customer to one order per voucher. Redis Streams queues orders after stock is reserved."
+        ],
+        [
+          "Ordering",
+          "Use saved addresses across stores and keep a separate cart at each one. Customize dishes, build a meal, simulate payment and track delivery."
+        ],
+        [
+          "Store operations",
+          "Managers update menus, monitor stock and sales, and assign delivery and refund permissions. Canceled or rejected orders restore only the stock reserved."
+        ],
+        [
+          "Platform controls",
+          "Admins manage store accounts, enable delivery and audit activity across stores. MySQL views restrict merchants to their own data."
+        ]
+      ],
+      "status": "",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "MyBatis-Plus",
+        "MySQL",
+        "Redis",
+        "Redisson",
+        "WebSocket",
+        "React",
+        "TypeScript",
+        "Taro"
+      ],
+      "links": [
+        [
+          "GitHub",
+          "https://github.com/ease2K/ease2k-Life-public"
+        ],
+        [
+          "Developer guide",
+          "https://github.com/ease2K/ease2k-Life-public/blob/main/GUIDE.md"
+        ],
+        [
+          "Project notes",
+          "https://eas1ng-ease2k.cn/entry/ease2k-life"
+        ]
+      ]
+    },
+    {
+      "name": "ease2k Blog",
+      "summary": "A personal blog with a React frontend and a backend migrated from Node.js to Spring Boot. The editor supports Markdown drafts, image management and revision history. Readers can switch languages, search full text and subscribe via RSS.",
+      "extra": [
+        "PostgreSQL stores posts and revisions. The homepage, article pages and search index share a public snapshot. Making a post private changes the cache keys used for search."
+      ],
+      "features": [],
+      "status": "",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "MyBatis",
+        "PostgreSQL",
+        "Redis",
+        "Caffeine",
+        "React",
+        "TypeScript",
+        "Nginx"
+      ],
+      "links": [
+        [
+          "GitHub",
+          "https://github.com/ease2K/ease2k-blog-springboot-public"
+        ],
+        [
+          "Live site",
+          "https://eas1ng-ease2k.cn/"
+        ],
+        [
+          "Project notes",
+          "https://eas1ng-ease2k.cn/entry/personal-blog"
+        ],
+        [
+          "Node.js version",
+          "https://github.com/ease2K/ease2k-blog-public"
+        ]
+      ]
+    },
+    {
+      "name": "ease2k-Review",
+      "summary": "A local review app that uses Redis GEO for nearby shops, sorted sets for likes, and Lua and Redisson to handle concurrent voucher claims.",
+      "extra": [
+        "Regular maintenance has ended. Development continues in ease2k-Life."
+      ],
+      "features": [],
+      "status": "Discontinued",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "MyBatis-Plus",
+        "MySQL",
+        "Redis",
+        "Redisson",
+        "React",
+        "TypeScript"
+      ],
+      "links": [
+        [
+          "GitHub",
+          "https://github.com/ease2K/ease2k-Review-public"
+        ],
+        [
+          "Project notes",
+          "https://eas1ng-ease2k.cn/entry/ease2k-review"
+        ]
+      ]
+    },
+    {
+      "name": "ease2k-Takeout",
+      "summary": "A single-store ordering system for mobile web and WeChat. The server verifies prices and prevents duplicate orders. Merchants receive live alerts, manage deliveries and view sales reports.",
+      "extra": [
+        "Only security and critical fixes continue here. New features go to ease2k-Life."
+      ],
+      "features": [],
+      "status": "Maintenance only",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "MyBatis",
+        "MySQL",
+        "Redis",
+        "RabbitMQ",
+        "Kafka",
+        "WebSocket",
+        "React",
+        "Taro"
+      ],
+      "links": [
+        [
+          "GitHub",
+          "https://github.com/ease2K/ease2k-Takeout-public"
+        ],
+        [
+          "Project notes",
+          "https://eas1ng-ease2k.cn/entry/ease2k-sky-out"
+        ]
+      ]
+    }
+  ]
+}

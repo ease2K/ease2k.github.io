@@ -64,7 +64,7 @@ a span {
   font-size: 0.85em;
   color: var(--accent);
 }
-h1,
+.banner,
 h2,
 h3,
 b {
@@ -87,10 +87,10 @@ header b {
   font-size: 19px;
   letter-spacing: -0.5px;
 }
-h1 {
+.banner {
   line-height: 0;
 }
-h1 img {
+.banner img {
   width: 100%;
   border-radius: 15px;
 }
@@ -273,8 +273,14 @@ footer {
 }
 /* 仅在用户未减少动态效果时平滑过渡主题颜色。 */
 @media (prefers-reduced-motion: no-preference) {
-  body, a, button, .focus-points span {
-    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  body,
+  a,
+  button,
+  .focus-points span {
+    transition:
+      color 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease;
   }
 }
 @media (max-width: 720px) {
@@ -320,7 +326,7 @@ footer {
   section {
     margin-top: 28px;
   }
-  h1 img {
+  .banner img {
     border-radius: 9px;
   }
 }
@@ -338,57 +344,112 @@ footer {
 }
 
 /* 流星只经过横幅上方的天空，避开左侧文字和右侧的猫。 */
-h1 { position: relative; }
-h1 img { aspect-ratio: 1080 / 240; }
+.banner {
+  position: relative;
+}
+.banner img {
+  aspect-ratio: 1080 / 240;
+}
 @keyframes meteor {
-  0%, 74%, 85%, 100% { opacity: 0; }
-  74% { transform: translate(0, 0) rotate(-21deg); }
-  77% { opacity: .9; }
-  85%, 100% { transform: translate(-190%, 1550%) rotate(-21deg); }
+  0%,
+  74%,
+  85%,
+  100% {
+    opacity: 0;
+  }
+  74% {
+    transform: translate(0, 0) rotate(-21deg);
+  }
+  77% {
+    opacity: 0.9;
+  }
+  85%,
+  100% {
+    transform: translate(-190%, 1550%) rotate(-21deg);
+  }
 }
 @keyframes starlight {
-  from { opacity: .12; transform: translateX(-2%); }
-  to { opacity: .8; transform: translateX(2%); }
+  from {
+    opacity: 0.12;
+    transform: translateX(-2%);
+  }
+  to {
+    opacity: 0.8;
+    transform: translateX(2%);
+  }
 }
 @keyframes arrive {
-  from { opacity: .65; transform: translateY(3px); }
+  from {
+    opacity: 0.65;
+    transform: translateY(3px);
+  }
 }
 @keyframes reveal-theme {
-  from { clip-path: circle(0 at var(--origin)); }
-  to { clip-path: circle(150vmax at var(--origin)); }
+  from {
+    clip-path: circle(0 at var(--origin));
+  }
+  to {
+    clip-path: circle(150vmax at var(--origin));
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  h1 { animation: arrive 480ms ease-out; }
-  #theme, #language, #contact a, .skills img, a span[aria-hidden] {
-    transition: transform 180ms ease-out, color 180ms ease;
+  .banner {
+    animation: arrive 480ms ease-out;
   }
-  a span[aria-hidden] { display: inline-block; }
-  #theme:active { transform: scale(.9) rotate(15deg); }
-  #language:active { opacity: .65; }
+  #theme,
+  #language,
+  #contact a,
+  .skills img,
+  a span[aria-hidden] {
+    transition:
+      transform 180ms ease-out,
+      color 180ms ease;
+  }
+  a span[aria-hidden] {
+    display: inline-block;
+  }
+  #theme:active {
+    transform: scale(0.9) rotate(15deg);
+  }
+  #language:active {
+    opacity: 0.65;
+  }
   /* 仅在支持原生折叠内容动画时接管高度。 */
   @supports (interpolate-size: allow-keywords) {
-    details { interpolate-size: allow-keywords; }
+    details {
+      interpolate-size: allow-keywords;
+    }
     details::details-content {
       overflow: clip;
       block-size: 0;
-      transition: block-size 240ms ease, content-visibility 240ms allow-discrete;
+      transition:
+        block-size 240ms ease,
+        content-visibility 240ms allow-discrete;
     }
-    details[open]::details-content { block-size: auto; }
+    details[open]::details-content {
+      block-size: auto;
+    }
   }
-  :root[data-switching]::view-transition-old(root), :root[data-switching]::view-transition-new(root) {
+  :root[data-switching]::view-transition-old(root),
+  :root[data-switching]::view-transition-new(root) {
     animation: none;
     mix-blend-mode: normal;
   }
-  :root[data-switching]::view-transition-new(root) { animation: reveal-theme 420ms ease-out; }
-  :root:active-view-transition * { transition: none; }
+  :root[data-switching]::view-transition-new(root) {
+    animation: reveal-theme 420ms ease-out;
+  }
+  :root:active-view-transition * {
+    transition: none;
+  }
 }
 @media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
-  h1::before, h1::after {
+  .banner::before,
+  .banner::after {
     content: "";
     position: absolute;
     pointer-events: none;
   }
-  h1::before {
+  .banner::before {
     inset: 5% 7% 53% 34%;
     background:
       radial-gradient(circle at 16% 42%, white, transparent 2px),
@@ -397,7 +458,7 @@ h1 img { aspect-ratio: 1080 / 240; }
       radial-gradient(circle at 90% 60%, white, transparent 2px);
     animation: starlight 3.8s ease-in-out infinite alternate;
   }
-  h1::after {
+  .banner::after {
     top: 10%;
     left: 64%;
     width: 9%;
@@ -405,29 +466,50 @@ h1 img { aspect-ratio: 1080 / 240; }
     background: linear-gradient(90deg, white, #94ebff77 22%, transparent);
     animation: meteor 12s linear -6s infinite;
   }
-  h1[data-paused]::before, h1[data-paused]::after { animation-play-state: paused; }
+  .banner[data-paused]::before,
+  .banner[data-paused]::after {
+    animation-play-state: paused;
+  }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .projects article { position: relative; isolation: isolate; }
+  .projects article {
+    position: relative;
+    isolation: isolate;
+  }
   .projects article::before {
     content: "";
     position: absolute;
     inset: 0 -12px;
     z-index: -1;
     border-radius: 12px;
-    background: radial-gradient(310px circle at calc(var(--x) + 12px) var(--y),
-      color-mix(in srgb, var(--accent) 10%, transparent), transparent);
+    background: radial-gradient(
+      310px circle at calc(var(--x) + 12px) var(--y),
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent
+    );
     opacity: 0;
     transition: opacity 220ms ease;
   }
-  .projects article:hover::before { opacity: 1; }
-  a:hover span[aria-hidden] { transform: translate(2px, -2px); }
-  .skills img:hover { transform: translateY(-2px) scale(1.05); }
-  #language:hover { transform: translateY(-2px); }
-  #contact a:hover { transform: translate(var(--pull-x, 0), var(--pull-y, -2px)); }
+  .projects article:hover::before {
+    opacity: 1;
+  }
+  a:hover span[aria-hidden] {
+    transform: translate(2px, -2px);
+  }
+  .skills img:hover {
+    transform: translateY(-2px) scale(1.05);
+  }
+  #language:hover {
+    transform: translateY(-2px);
+  }
+  #contact a:hover {
+    transform: translate(var(--pull-x, 0), var(--pull-y, -2px));
+  }
 }
 
 /* 中英文跳转使用浏览器原生淡入淡出，普通链接仍可直接访问。 */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
+  @view-transition {
+    navigation: auto;
+  }
 }
