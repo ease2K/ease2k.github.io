@@ -29,13 +29,13 @@ try {
     await page.locator(".resume").waitFor();
     await page.evaluate(() => document.fonts.ready);
     const pdf = await page.pdf({
-      // 中文下载使用 public 中的求职简历，网页打印仍需通过单页检查。
-      path: lang === "en" ? "dist/ease2K-en.pdf" : undefined,
       preferCSSPageSize: true,
       printBackground: true,
     });
+    // 中英文下载版均使用审核过的一页 PDF，避免网页打印覆盖定稿。
+    await copyFile("public/ease2K-" + lang + ".pdf", "dist/ease2K-" + lang + ".pdf");
     if (pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length !== 1)
-      throw Error(lang + " 简历需控制在一页内");
+      throw Error(lang + " 网页简历需控制在一页内");
   }
 } finally {
   await browser.close();
