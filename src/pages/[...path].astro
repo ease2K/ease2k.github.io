@@ -64,7 +64,7 @@ const description = (page ? name(page) + " · " : "") + copy.bio;
           <a
             href={url(key)}
             aria-current={
-              page.split("/")[0] === key || (page === "resume" && key === "about") ? "page" : undefined
+              page.split("/")[0] === key ? "page" : undefined
             }
           >
             {name(key)}

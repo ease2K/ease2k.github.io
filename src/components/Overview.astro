@@ -60,18 +60,14 @@ const { copy, t, url, name } = locale(cn);
 </section>
 <section id="stack">
   <h2>
-    {t("正在开发", "In progress")}
-    <a href={url("about") + "#stack"}>{t("技术栈", "Tech stack")} →</a>
+    {t("核心技术栈", "Core technologies")}
+    <a href={url("about") + "#stack"}>{t("完整技术栈", "All tools")} →</a>
   </h2>
-  <p>
-    {t(
-      "ease2k-Life 当前聚焦多门店库存管理与优惠券核销。",
-      "Current work on ease2k-Life focuses on multi-store inventory and coupon redemption.",
-    )}{" "}
-    <a href={url("lab/vouchers")}>{t("抢券模拟", "Voucher simulator")} →</a>
-  </p>
+  <div class="project-stack">
+    {["Java", "Spring Boot", "MySQL", "Redis", "React", "TypeScript", "C++"].map(tool => <span>{tool}</span>)}
+  </div>
+  <a class="more" href={url("lab/vouchers")}>{t("交互实验 · 模拟抢券", "Interactive lab · Voucher rush")} →</a>
 </section>
-<Posts cn={cn} />
 <Awards cn={cn}>
   <a class="more" href={url("cp")}>
     {t("全部赛事与 Rating 曲线", "See all contests and ratings")} →
@@ -95,3 +91,4 @@ const { copy, t, url, name } = locale(cn);
     {days[0][0]} — {days.at(-1)?.[0]} · {t("颜色越深，贡献越多", "Darker cells indicate more contributions")}
   </small>
 </section>
+<Posts cn={cn} />
