@@ -485,7 +485,37 @@ output {
     gap: 1px;
   }
 }
+.resume-skills {
+  margin: 12px 0 0;
+}
+.resume-skills > div {
+  display: grid;
+  grid-template-columns: 10.5em 1fr;
+  gap: 1em;
+  padding: 6px 0;
+}
+.resume-skills dt {
+  font-weight: 650;
+}
+.resume-skills dd {
+  margin: 0;
+  color: var(--text);
+}
+@media screen and (max-width: 640px) {
+  .resume-skills > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
 @media print {
+  .resume-skills {
+    margin-top: 5px;
+    font-size: 9.5pt;
+  }
+  .resume-skills > div {
+    padding: 1px 0;
+  }
+
   @page {
     size: A4;
     margin: 16mm;
