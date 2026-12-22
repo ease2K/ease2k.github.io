@@ -2,8 +2,8 @@ import zh from "./data/zh.json";
 import en from "./data/en.json";
 export const blog = "https://eas1ng-ease2k.cn";
 export const slugs = ["projects/ease2k-life", "projects/blog", "projects/review", "projects/takeout"];
-export const nav = ["", "projects", "cp", "lab", "about"];
-export const routes = [...nav, "resume", ...slugs, "lab/sort", "lab/path", "lab/vouchers"];
+export const nav = ["", "projects", "cp", "lab", "about", "resume"];
+export const routes = [...nav, ...slugs, "lab/sort", "lab/path", "lab/vouchers"];
 export function locale(chinese: boolean) {
   const copy = chinese ? zh : en;
   const t = (cn: string, english: string) => (chinese ? cn : english);

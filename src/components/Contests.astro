@@ -1,6 +1,6 @@
 ---
 import Awards from "./Awards.astro";
-import { locale } from "../site";
+import { blog, locale } from "../site";
 import { cf, ac } from "../data/feed.json";
 import Posts from "./Posts.astro";
 const { cn } = Astro.props;
@@ -72,6 +72,13 @@ const accounts = [
     <a href={url("lab/sort")}>{t("比较排序", "Compare sorts")} →</a>
     <a href={url("lab/path")}>BFS / DFS →</a>
   </nav>
+</section>
+<section>
+  <h2>{t("原创题目", "Problems I authored")}
+    <a href={blog + "/competitions/problems" + (cn ? "" : "?lang=en")}>{t("题目与题解", "Problems and tutorials")} ↗</a>
+  </h2>
+  <p>{t("在 HZAU OJ 命题，用 F1 车手排名考查多关键字排序，用社团物资打包考查优先队列。",
+    "I designed HZAU OJ problems on multi-key sorting through F1 standings and priority queues through supply packing.")}</p>
 </section>
 <Posts cn={cn} cp />
 <script>
