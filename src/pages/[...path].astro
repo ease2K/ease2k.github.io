@@ -60,17 +60,18 @@ const description = page ? name(page) + " · " + copy.bio : homeBio;
         <b>ease2K</b>
       </a>
       <nav aria-label={t("主导航", "Main navigation")}>
-        {nav.map((key) => (
-          <a
-            href={url(key)}
-            aria-current={
-              page.split("/")[0] === key ? "page" : undefined
-            }
-          >
-            {name(key)}
-          </a>
+        {nav.slice(0, 4).map(key => (
+          <a href={url(key)} aria-current={page.split("/")[0] === key ? "page" : undefined}>{name(key)}</a>
         ))}
-        <a href={blog}>{t("博客", "Blog")} ↗</a>
+        <details class="nav-extra" open>
+          <summary>{t("更多", "More")}</summary>
+          <div>
+            {nav.slice(4).map(key => (
+              <a href={url(key)} aria-current={page === key ? "page" : undefined}>{name(key)}</a>
+            ))}
+            <a href={blog}>{t("博客", "Blog")} ↗</a>
+          </div>
+        </details>
       </nav>
       <a id="language" href={url(page, !cn)} hreflang={cn ? "en" : "zh-CN"}>
         {cn ? "English" : "中文"}
@@ -79,6 +80,23 @@ const description = page ? name(page) + " · " + copy.bio : homeBio;
         ☾
       </button>
     </header>
+    <script>
+      // 宽屏直接展示次要入口，窄屏使用原生菜单并保留键盘返回路径。
+      const extra = document.querySelector<HTMLDetailsElement>(".nav-extra")!;
+      const compact = matchMedia("(max-width: 540px)");
+      const syncMenu = () => { extra.open = !compact.matches; };
+      syncMenu();
+      compact.addEventListener("change", syncMenu);
+      document.addEventListener("click", event => {
+        if (compact.matches && !extra.contains(event.target as Node)) extra.open = false;
+      });
+      document.addEventListener("keydown", event => {
+        if (compact.matches && extra.open && event.key === "Escape") {
+          extra.open = false;
+          extra.querySelector("summary")?.focus();
+        }
+      });
+    </script>
     <main id="main">
       {!page && <Overview cn={cn} />}
       {page.startsWith("projects") && <Projects cn={cn} page={page} />}
