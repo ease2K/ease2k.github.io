@@ -17,10 +17,10 @@ export function getStaticPaths() {
   );
 }
 const { cn, page } = Astro.props;
-const { name, t, url, copy } = locale(cn);
+const { name, t, url, copy, homeBio } = locale(cn);
 const title = (page ? name(page) : t("AI 全栈开发者", "AI Full-Stack Developer")) + " · ease2K";
 const canonical = new URL(url(page), Astro.site);
-const description = (page ? name(page) + " · " : "") + copy.bio;
+const description = page ? name(page) + " · " + copy.bio : homeBio;
 ---
 
 <!doctype html>

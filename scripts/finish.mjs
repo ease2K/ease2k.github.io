@@ -29,7 +29,8 @@ try {
     await page.locator(".resume").waitFor();
     await page.evaluate(() => document.fonts.ready);
     const pdf = await page.pdf({
-      path: "dist/ease2K-" + lang + ".pdf",
+      // 中文下载使用 public 中的求职简历，网页打印仍需通过单页检查。
+      path: lang === "en" ? "dist/ease2K-en.pdf" : undefined,
       preferCSSPageSize: true,
       printBackground: true,
     });

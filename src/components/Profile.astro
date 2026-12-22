@@ -3,6 +3,15 @@ import Awards from "./Awards.astro";
 import { locale, slugs, blog } from "../site";
 const { cn, resume } = Astro.props;
 const { copy, t, name, url } = locale(cn);
+const skillGroups = [
+  [t("后端开发", "Backend"), "Java 21 · Spring Boot · Spring MVC · MyBatis / MyBatis-Plus"],
+  [t("数据库", "Databases"), "MySQL · PostgreSQL · SQL · EXPLAIN"],
+  [t("缓存与并发", "Caching & concurrency"), t("Redis · Lua · Spring Cache · 行锁与条件更新", "Redis · Lua · Spring Cache · Row locks and conditional updates")],
+  [t("消息中间件", "Messaging"), "Redis Streams · RabbitMQ · Apache Kafka"],
+  [t("算法与数据结构", "Algorithms"), t("C++ · STL · 算法设计与复杂度分析", "C++ · STL · Algorithm design and complexity analysis")],
+  [t("前端与多端", "Frontend"), "React · TypeScript · Taro · uni-app"],
+  [t("开发与部署", "Tools & deployment"), "Git · Codex · GitHub Actions · Linux · Nginx · systemd"],
+];
 const milestones = [
   [
     t("算法竞赛", "Programming Contests"),
@@ -36,7 +45,7 @@ const milestones = [
 ---
 
 <div class:list={["profile", { resume }]}>
-  <h1>{resume ? "ease2K" : t("关于我", "About me")}</h1>
+  <h1>{resume ? "ease2k" : t("关于我", "About me")}</h1>
   {resume ? (
     <p>
       {t(
@@ -56,16 +65,20 @@ const milestones = [
     <>
       <div class="actions">
         <button id="print">{t("打印", "Print")}</button>
-        <a href={"/ease2K-" + (cn ? "zh" : "en") + ".pdf"} download>
+        <a href={"/ease2K-" + (cn ? "zh" : "en") + ".pdf"} download={cn ? "ease2k-Java后端实习简历.pdf" : "ease2K-en.pdf"}>
           {t("下载简历", "Download résumé")} ↓ PDF
         </a>
       </div>
       <section>
         <h2>{t("技术能力", "Skills")}</h2>
-        <p>
-          Java · Spring Boot · MyBatis · MySQL · PostgreSQL · Redis · Lua · React · TypeScript · C++ · Linux ·
-          Nginx · GitHub Actions
-        </p>
+        <dl class="resume-skills">
+          {skillGroups.map(([group, tools]) => (
+            <div>
+              <dt>{group}</dt>
+              <dd>{tools}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
       <section>
         <h2>{t("项目经历", "Projects")}</h2>
@@ -74,7 +87,10 @@ const milestones = [
             <h3>
               <a href={url(slugs[i])}>{p.name} ↗</a>
             </h3>
-            <p>{p.summary}</p>
+            <p>{i ? p.summary : t(
+              "多商户本地生活平台。顾客用同一账号探店、领券和点餐，商家按门店管理库存、订单和员工权限。",
+              "A local commerce platform with one account for reviews, vouchers and orders. Each store manages its own stock, orders and staff permissions.",
+            )}</p>
             <p>
               {i
                 ? t(
@@ -82,8 +98,8 @@ const milestones = [
                     "Kept list, detail and search visibility consistent with a shared public snapshot. Maintained builds and tests in GitHub Actions.",
                   )
                 : t(
-                    "用 Redis Lua 预留优惠券库存，Redis Streams 异步处理订单，通过 MySQL 视图隔离门店数据。",
-                    "Reserved voucher stock with Redis Lua, processed orders with Redis Streams and isolated store data using MySQL views.",
+                    "通过 MySQL 视图隔离门店数据，下单时按商品类型和编号顺序加锁扣减库存。使用 Redis Lua 预扣券库存，通过 Redis Streams 异步创建券单。",
+                    "Isolated stores with MySQL views and locked inventory rows in a consistent order at checkout. Reserved vouchers with Redis Lua and created voucher orders asynchronously via Redis Streams.",
                   )}
             </p>
           </div>

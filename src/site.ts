@@ -7,6 +7,11 @@ export const routes = [...nav, ...slugs, "lab/sort", "lab/path", "lab/vouchers"]
 export function locale(chinese: boolean) {
   const copy = chinese ? zh : en;
   const t = (cn: string, english: string) => (chinese ? cn : english);
+  // 首页简介与分享摘要共用，完整经历放在个人档案中。
+  const homeBio = t(
+    "我在华中农业大学读计算机，主要用 Java 和 React 开发多商户本地生活平台 ease2k-Life 和个人博客。",
+    "I study computer science at Huazhong Agricultural University. I use Java and React to build ease2k-Life, a local commerce platform, and my personal blog.",
+  );
   const titles = [
     t("首页", "Home"),
     t("项目", "Projects"),
@@ -21,5 +26,5 @@ export function locale(chinese: boolean) {
   ];
   const name = (key: string) => titles[routes.indexOf(key)];
   const url = (key: string, cn = chinese) => (cn ? "/zh/" : "/") + (key ? key + "/" : "");
-  return { copy, t, name, url };
+  return { copy, t, name, url, homeBio };
 }

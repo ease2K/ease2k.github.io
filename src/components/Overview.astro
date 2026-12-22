@@ -1,10 +1,8 @@
 ---
-import Awards from "./Awards.astro";
 import { locale, slugs, blog } from "../site";
 import { days } from "../data/feed.json";
-import Posts from "./Posts.astro";
 const { cn } = Astro.props;
-const { copy, t, url, name } = locale(cn);
+const { copy, t, url, name, homeBio } = locale(cn);
 ---
 
 <h1 class="banner">
@@ -13,15 +11,13 @@ const { copy, t, url, name } = locale(cn);
 <div class="intro" id="about">
   <div class="role">
     <b>{copy.role}</b>
-    <span>·</span>
-    {copy.former}
   </div>
   <div class="focus-points">
-    {copy.focus.map((text) => (
+    {[t("Java 后端", "Java backend"), t("React 前端", "React frontend"), t("系统设计", "System design")].map((text) => (
       <span>{text}</span>
     ))}
   </div>
-  <p>{copy.bio}</p>
+  <p>{homeBio}</p>
   <nav id="contact">
     <a href="https://github.com/ease2K">GitHub ↗</a>
     <a href={blog}>{t("个人博客", "Blog")} ↗</a>
@@ -58,6 +54,15 @@ const { copy, t, url, name } = locale(cn);
     </article>
   ))}
 </section>
+<section>
+  <h2>{t("ease2k-Life 的前身", "The projects behind ease2k-Life")}</h2>
+  <p>{t("Review 的探店社区和 Takeout 的单店点餐系统后来整合进了 ease2k-Life。两个独立版本保留了早期实现。",
+    "I combined Review’s local community and Takeout’s single-store ordering system in ease2k-Life. Both standalone versions preserve the original implementations.")}</p>
+  <nav class="other">
+    <a href={url(slugs[2])}>ease2k-Review · {t("附近商铺与抢券", "Nearby shops and vouchers")} →</a>
+    <a href={url(slugs[3])}>ease2k-Takeout · {t("订单核价与配送", "Order pricing and delivery")} →</a>
+  </nav>
+</section>
 <section id="stack">
   <h2>
     {t("核心技术栈", "Core technologies")}
@@ -68,11 +73,6 @@ const { copy, t, url, name } = locale(cn);
   </div>
   <a class="more" href={url("lab/vouchers")}>{t("交互实验 · 模拟抢券", "Interactive lab · Voucher rush")} →</a>
 </section>
-<Awards cn={cn}>
-  <a class="more" href={url("cp")}>
-    {t("全部赛事与 Rating 曲线", "See all contests and ratings")} →
-  </a>
-</Awards>
 <section>
   <h2>
     {t("GitHub 贡献", "GitHub contributions")}
@@ -91,4 +91,3 @@ const { copy, t, url, name } = locale(cn);
     {days[0][0]} — {days.at(-1)?.[0]} · {t("颜色越深，贡献越多", "Darker cells indicate more contributions")}
   </small>
 </section>
-<Posts cn={cn} />
