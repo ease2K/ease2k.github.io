@@ -30,6 +30,20 @@ try {
     }
     return route.fulfill({ path: local(url) });
   });
+  // 从手机切换到桌面时恢复全部入口，关闭菜单后焦点回到触发器。
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(base + "/");
+  const toggle = page.locator(".nav-extra summary");
+  const secondary = page.locator(".nav-extra a").first();
+  assert.equal(await secondary.isVisible(), false);
+  await toggle.click();
+  await secondary.waitFor();
+  await page.keyboard.press("Escape");
+  assert.equal(await secondary.isVisible(), false);
+  assert(await toggle.evaluate(el => el === document.activeElement));
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await secondary.waitFor();
+  assert.equal(await toggle.isVisible(), false);
   for (const width of [1280, 390, 320]) {
     await page.setViewportSize({ width, height: 800 });
     await page.emulateMedia({

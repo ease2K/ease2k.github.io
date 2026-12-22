@@ -1,4 +1,8 @@
 :root {
+  /* 区分组内留白和章节间距，窄屏仅收紧后者。 */
+  --space-item: 8px;
+  --space-block: 16px;
+  --space-section: 48px;
   --paper: #fff;
   --ink: #181b23;
   --text: #464d59;
@@ -96,10 +100,12 @@ header b {
 }
 .intro {
   text-align: center;
-  padding: 25px 0 3px;
+  padding: 28px 0 0;
 }
 .role {
-  font-size: 18px;
+  font-size: 24px;
+  line-height: 1.35;
+  letter-spacing: -.025em;
   color: var(--text);
 }
 .role span {
@@ -107,8 +113,8 @@ header b {
   margin: 0 0.7em;
 }
 .intro p {
-  margin: 10px auto 12px;
-  max-width: 640px;
+  margin: var(--space-block) auto 12px;
+  max-width: 60ch;
   text-wrap: balance;
 }
 /* 轻量标签补充身份描述，避免增加新的卡片层级。 */
@@ -116,17 +122,17 @@ header b {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 7px;
-  margin: 14px auto 13px;
+  gap: var(--space-item);
+  margin: 12px auto 0;
 }
 .focus-points span {
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 3px 10px;
+  padding: 4px 12px;
   color: var(--sub);
   font-size: 12px;
   line-height: 1.5;
-  background: color-mix(in srgb, var(--paper) 86%, var(--accent));
+  background: color-mix(in srgb, var(--paper) 93%, var(--accent));
 }
 nav {
   justify-content: center;
@@ -136,14 +142,14 @@ nav {
   row-gap: 4px;
 }
 section {
-  margin-top: 38px;
+  margin-top: var(--space-section);
 }
 h2 {
   font-size: 21px;
   letter-spacing: -0.025em;
   border-bottom: 1px solid var(--line);
-  padding-bottom: 11px;
-  margin-bottom: 7px;
+  padding-bottom: 12px;
+  margin-bottom: 8px;
   display: flex;
   align-items: center;
   gap: 11px;
@@ -296,10 +302,10 @@ footer {
     gap: 8px;
   }
   .intro {
-    padding-top: 18px;
+    padding-top: 20px;
   }
   .role {
-    font-size: 16px;
+    font-size: 20px;
   }
   .focus-points {
     margin-top: 12px;
@@ -323,8 +329,8 @@ footer {
   .skills > div {
     gap: 7px;
   }
-  section {
-    margin-top: 28px;
+  :root {
+    --space-section: 32px;
   }
   .banner img {
     border-radius: 9px;
@@ -414,19 +420,19 @@ footer {
   #language:active {
     opacity: 0.65;
   }
-  /* 仅在支持原生折叠内容动画时接管高度。 */
+  /* 仅竞赛记录需要高度动画，导航弹层应立即展开并允许溢出。 */
   @supports (interpolate-size: allow-keywords) {
-    details {
+    #records {
       interpolate-size: allow-keywords;
     }
-    details::details-content {
+    #records::details-content {
       overflow: clip;
       block-size: 0;
       transition:
         block-size 240ms ease,
         content-visibility 240ms allow-discrete;
     }
-    details[open]::details-content {
+    #records[open]::details-content {
       block-size: auto;
     }
   }

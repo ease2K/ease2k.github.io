@@ -40,6 +40,25 @@ header nav {
   gap: clamp(14px, 2.4vw, 25px);
   font-size: 14px;
 }
+header nav a,
+.nav-extra summary,
+#language {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  justify-content: center;
+  min-width: 44px;
+}
+.nav-extra summary { display: none; }
+.nav-extra { font-size: inherit; }
+@media (min-width: 541px) {
+  .nav-extra, .nav-extra > div { display: contents; }
+  .nav-extra::details-content { display: contents; }
+}
+header nav a:hover, .nav-extra summary:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
 header nav a {
   color: var(--text);
   padding-block: 6px;
@@ -52,15 +71,15 @@ header nav a[aria-current] {
 header nav a[aria-current]::after {
   content: "";
   position: absolute;
-  bottom: 0;
+  bottom: 3px;
   height: 2px;
   left: 15%;
   right: 15%;
   background: currentColor;
 }
 #theme {
-  min-width: 32px;
-  min-height: 32px;
+  min-width: 44px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   font-size: 19px;
@@ -108,7 +127,7 @@ p {
 }
 .feature {
   display: grid;
-  grid-template-columns: 1fr 32%;
+  grid-template-columns: minmax(0, 14fr) minmax(0, 10fr);
   gap: 32px;
   align-items: center;
 }
@@ -420,18 +439,8 @@ output {
   justify-content: space-between;
 }
 @media (max-width: 780px) {
-  header {
-    flex-wrap: wrap;
-    gap: 9px 16px;
-    margin-bottom: 16px;
-  }
-  header nav {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    gap: 4px;
-    font-size: 13px;
-  }
+  header { margin-bottom: 16px; }
+  header nav { font-size: 13px; }
   .charts {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -685,9 +694,54 @@ output {
     background-repeat: no-repeat;
   }
 }
-@media (max-width: 360px) {
-  html[lang="en"] header nav {
-    font-size: 12px;
-    gap: 2px;
+/* 保持项目纵向顺序，预览与标题共用焦点反馈。 */
+.projects .feature { padding-top: 24px; }
+.feature:focus-within img, .feature:hover img { border-color: var(--accent); }
+.feature p { text-wrap: pretty; }
+#contact { gap: 4px 20px; }
+#contact a { display: inline-flex; align-items: center; min-height: 44px; }
+#contact a:last-child {
+  padding-inline: 16px;
+  background: var(--accent);
+  color: var(--paper);
+  border-radius: 8px;
+  font-weight: 600;
+}
+#theme:hover, #language:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: 8px; }
+@media (max-width: 900px) {
+  header { flex-wrap: wrap; gap: 4px 12px; padding-block: 12px; }
+  header nav { order: 3; width: 100%; justify-content: space-between; gap: 4px; }
+
+}
+@media (max-width: 540px) {
+  .nav-extra { display: block; position: relative; }
+  .nav-extra summary { display: inline-flex; color: var(--text); list-style: none; gap: 6px; }
+  .nav-extra summary::-webkit-details-marker { display: none; }
+  .nav-extra summary::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: translateY(-2px) rotate(45deg);
   }
+  .nav-extra:has([aria-current]) summary, .nav-extra[open] summary { color: var(--accent); }
+  .nav-extra:not([open]) > div { display: none; }
+  .nav-extra[open] > div {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto auto;
+    min-width: 144px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: 0 8px 24px #071b4626;
+    z-index: 5;
+  }
+  .nav-extra a { justify-content: start; padding-inline: 12px; }
+  .nav-extra a[aria-current]::after { content: none; }
+  #contact { column-gap: 12px; }
+  .focus-points span { padding-inline: 8px; }
+  .projects .feature { padding-top: 16px; }
 }
