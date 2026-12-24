@@ -87,8 +87,18 @@ try {
   await page.click("#theme");
   await page.click("#language");
   assert.equal(await page.getAttribute("html", "data-theme"), "dark");
+  // 验证键盘可逐日查看，且提示不会阻挡后续操作。
+  await page.goto(base + "/zh/");
+  const lastDay = page.locator(".heat span").last();
+  await lastDay.focus();
+  await lastDay.press("ArrowUp");
+  await page.waitForSelector(".point-hint");
+  assert.equal(await page.locator(".point-hint").innerText(), await page.locator(".heat :focus").getAttribute("data-point"));
+  await page.keyboard.press("Escape");
+  assert(await page.locator(".point-hint").isHidden());
   await page.goto(base + "/cp/");
   await page.locator("circle").first().focus();
+  assert.equal(await page.locator(".charts strong").first().innerText(), await page.locator("circle").first().getAttribute("data-rating"));
   assert.match(await page.locator("output").first().innerText(), /\d{4}-\d{2}-\d{2}/);
   for (const name of ["sort", "path", "vouchers"]) {
     await page.goto(base + "/zh/lab/" + name + "/");

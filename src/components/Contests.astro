@@ -18,6 +18,7 @@ const accounts = [
     const min = Math.min(...points.map((p) => p.rating));
     const values = points.map((p, i) => ({
       ...p,
+      change: i ? p.rating - points[i - 1].rating : null,
       x: 5 + (390 * i) / Math.max(1, points.length - 1),
       y: 118 - (106 * (p.rating - min)) / Math.max(1, peak - min),
     }));
@@ -47,10 +48,11 @@ const accounts = [
               cx={p.x}
               cy={p.y}
               r="4"
-              data-point={p.date + " · " + p.rating + " · #" + p.rank + " · " + p.name}
+              data-rating={p.rating}
+              data-point={p.date + " · " + p.rating + (p.change === null ? "" : " (" + (p.change > 0 ? "+" : "") + p.change + ")") + " · #" + p.rank + " · " + p.name}
               aria-label={p.name + " " + p.rating}
             >
-              <title>{p.date} · {p.rating}</title>
+
             </circle>
           ))}
         </svg>
@@ -82,14 +84,19 @@ const accounts = [
 </section>
 <Posts cn={cn} cp />
 <script>
-  // 同一组数据支持鼠标、触摸与键盘逐场查看。
-  for (const dot of document.querySelectorAll<SVGCircleElement>("[data-point]")) {
-    const show = () => {
-      const chart = dot.closest("article")!;
-      chart.querySelector("[data-current]")?.removeAttribute("data-current");
-      dot.setAttribute("data-current", "");
-      chart.querySelector("output")!.textContent = dot.dataset.point!;
-    };
-    for (const event of ["pointerenter", "focus", "click"]) dot.addEventListener(event, show);
-  }
+  import { bindPoints } from "../pointHint";
+  bindPoints(document.querySelectorAll(".charts [data-point]"), dot => {
+    const chart = dot.closest("article")!;
+    chart.querySelector("[data-current]")?.removeAttribute("data-current");
+    dot.setAttribute("data-current", "");
+    chart.querySelector("output")!.textContent = dot.getAttribute("data-point");
+    const score = chart.querySelector("strong")!;
+    const rating = dot.getAttribute("data-rating")!;
+    if (score.textContent === rating) return;
+    score.textContent = rating;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      score.getAnimations().forEach(animation => animation.cancel());
+      score.animate([{ transform: "translateY(4px)", opacity: .55 }, { transform: "none", opacity: 1 }], { duration: 170 });
+    }
+  });
 </script>

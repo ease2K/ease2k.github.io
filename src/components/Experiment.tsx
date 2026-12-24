@@ -1,5 +1,23 @@
-import { useEffect, useMemo, useState } from "react";
+import NumberFlow from "@number-flow/react";
+import { useRef, useLayoutEffect, useEffect, useMemo, useState } from "react";
 import { sortFrames, search, vouchers, cells } from "../lab";
+
+// 库存读数保留可复制的原始文本，滚动效果只作用于变动的数字。
+function StockValue({ value, animate }: { value: number; animate: boolean }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const previous = useRef(value);
+  useLayoutEffect(() => {
+    const delta = value - previous.current;
+    previous.current = value;
+    if (!animate || !delta || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const motion = ref.current?.animate([
+      { transform: `translateY(${Math.sign(delta) * 6}px)`, opacity: .5 },
+      { transform: "none", opacity: 1 },
+    ], { duration: 165, easing: "ease-out" });
+    return () => motion?.cancel();
+  }, [animate, value]);
+  return <span ref={ref} style={{ display: "inline-block" }}>{value}</span>;
+}
 
 export default function Experiment({ cn, id }: { cn: boolean; id: string }) {
   const t = (a: string, b: string) => (cn ? a : b);
@@ -19,6 +37,9 @@ export default function Experiment({ cn, id }: { cn: boolean; id: string }) {
   const { visited, path } = useMemo(() => search(walls, alt), [walls, alt]);
   const orders = useMemo(() => vouchers(stock, users, batch, retry), [stock, users, batch, retry]);
   const end = sort ? frames.length - 1 : map ? visited.length : orders.length - 1;
+  // 高速播放直接显示当前帧，避免数值动画追赶算法。
+  const count = (value: number) => <NumberFlow value={value} animated={!run || delay >= 200}
+    transformTiming={{ duration: 170, easing: "ease-out" }} format={{ useGrouping: false }} />;
   const done = step === end;
   const frame = frames[sort ? step : 0],
     stats = orders[id === "vouchers" ? step : 0];
@@ -183,7 +204,7 @@ export default function Experiment({ cn, id }: { cn: boolean; id: string }) {
               <div key={s}>
                 <dt>{s}</dt>
                 <dd>
-                  {[stats.requests, stats.duplicates, stats.empty, stats.left, stats.queued, stats.orders][i]}
+                  <StockValue animate={!run || delay >= 200} value={[stats.requests, stats.duplicates, stats.empty, stats.left, stats.queued, stats.orders][i]} />
                 </dd>
               </div>
             ))}
@@ -192,13 +213,13 @@ export default function Experiment({ cn, id }: { cn: boolean; id: string }) {
       )}
       <output>
         {sort
-          ? t(`比较 ${step} 次 · 交换 ${frame.swaps} 次`, `${step} comparisons · ${frame.swaps} swaps`)
+          ? <>{cn && "比较 "}{count(step)}{t(" 次 · 交换 ", " comparisons · ")}{count(frame.swaps)}{t(" 次", " swaps")}</>
           : map
             ? done
               ? path.length
                 ? t(`路径长度 ${path.length - 1}`, `Path length ${path.length - 1}`)
                 : t("无可达路径", "No path")
-              : t(`点击格子设置障碍 · 已探索 ${step} 格`, `Click to edit walls · ${step} explored`)
+              : <>{t("点击格子设置障碍 · 已探索 ", "Click to edit walls · ")}{count(step)}{t(" 格", " explored")}</>
             : t(
                 "蓝色为已落单，橙色为预留，下一批写入订单。仅为模拟。",
                 "Blue shows orders, orange shows reservations settled next batch. Simulation only.",
@@ -247,7 +268,7 @@ export default function Experiment({ cn, id }: { cn: boolean; id: string }) {
           ))}
         </select>
         <small>
-          {step} / {end}
+          {count(step)} / {end}
         </small>
       </div>
       <p>
