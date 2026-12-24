@@ -1,5 +1,6 @@
 ---
 import ProjectLinks from "./ProjectLinks.astro";
+import ProjectScreenshotCarousel from "./ProjectScreenshotCarousel";
 import { locale, slugs } from "../site";
 const { cn, page } = Astro.props;
 const { name, t, url, copy } = locale(cn);
@@ -143,21 +144,13 @@ const flows = [
         <ProjectLinks project={current} />
       </article>
     </div>
-    {index < 2 && (
+    {index === 0 && (
       <figure>
-        <img
-          src={index ? "/assets/blog.png" : "/assets/life.png"}
-          alt={index ? t("博客首页", "Blog home") : t("Life 更新日志", "Life changelog")}
-          width="1280"
-          height="800"
-        />
-        <figcaption>
-          {index
-            ? t("博客首页 · 文章和项目入口", "Blog home · Writing and projects")
-            : t("Life 更新日志 · 按角色记录变化", "Life changelog · Updates by role")}
-        </figcaption>
+        <img src="/assets/life.png" alt={t("Life 更新日志", "Life changelog")} width="1280" height="800" loading="lazy" />
+        <figcaption>{t("Life 更新日志 · 按角色记录变化", "Life changelog · Updates by role")}</figcaption>
       </figure>
     )}
+    {index === 1 && <ProjectScreenshotCarousel client:visible cn={cn} />}
     <section>
       <h2>{t("系统设计", "System design")}</h2>
       {index === 0 ? (

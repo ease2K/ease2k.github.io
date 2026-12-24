@@ -5,6 +5,7 @@ import Projects from "../components/Projects.astro";
 import Contests from "../components/Contests.astro";
 import Profile from "../components/Profile.astro";
 import Lab from "../components/Lab.astro";
+import CommandPalette from "../components/CommandPalette";
 import "../style.css";
 import "../portfolio.css";
 
@@ -73,6 +74,7 @@ const description = page ? name(page) + " · " + copy.bio : homeBio;
           </div>
         </details>
       </nav>
+      <CommandPalette client:load cn={cn} />
       <a id="language" href={url(page, !cn)} hreflang={cn ? "en" : "zh-CN"}>
         {cn ? "English" : "中文"}
       </a>
