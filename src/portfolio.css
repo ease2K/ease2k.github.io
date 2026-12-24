@@ -745,3 +745,24 @@ output {
   .focus-points span { padding-inline: 8px; }
   .projects .feature { padding-top: 16px; }
 }
+
+.point-hint {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  max-width: min(320px, 85vw);
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 4px 16px #0001;
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.heat [data-hover], .heat span:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.charts h2 strong { font-variant-numeric: tabular-nums; }
