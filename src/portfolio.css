@@ -22,7 +22,8 @@ body {
   outline-offset: 3px;
 }
 header {
-  gap: 22px;
+  /* 正文最多 880px，给英文导航和搜索快捷键预留单行空间。 */
+  gap: 12px;
   margin-bottom: 26px;
   border-bottom: 1px solid var(--line);
 }
@@ -37,7 +38,7 @@ header .identity {
   margin-right: auto;
 }
 header nav {
-  gap: clamp(14px, 2.4vw, 25px);
+  gap: 14px;
   font-size: 14px;
 }
 header nav a,
@@ -714,8 +715,9 @@ output {
 
 }
 @media (max-width: 540px) {
+  header { column-gap: 4px; }
   .nav-extra { display: block; position: relative; }
-  .nav-extra summary { display: inline-flex; color: var(--text); list-style: none; gap: 6px; }
+  .nav-extra summary { display: inline-flex; color: var(--text); list-style: none; gap: 4px; }
   .nav-extra summary::-webkit-details-marker { display: none; }
   .nav-extra summary::after {
     content: "";
@@ -770,6 +772,7 @@ output {
 .palette-trigger {
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
   gap: 7px;
   min-height: 34px;
   padding: 5px 8px;
@@ -782,7 +785,7 @@ output {
   font-size: 12px;
 }
 .palette-trigger > span { font-size: 19px; line-height: 1; }
-.palette-trigger kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; color: var(--sub); font: 10px inherit; }
+.palette-trigger kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; color: var(--sub); font-size: 10px; }
 .site-palette {
   position: fixed;
   inset: 12vh 16px auto;
