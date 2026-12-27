@@ -260,8 +260,7 @@
         "Redisson",
         "WebSocket",
         "React",
-        "TypeScript",
-        "Taro"
+        "TypeScript"
       ],
       "links": [
         [
