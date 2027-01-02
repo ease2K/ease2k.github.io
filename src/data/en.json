@@ -226,31 +226,33 @@
   "projects": [
     {
       "name": "ease2k-Life",
-      "summary": "A multi-store platform combining Review and Takeout. Customers use one account to browse restaurant reviews, order meals and track deliveries.",
-      "extra": [],
+      "summary": "A multi-store local commerce platform uniting reviews, merchant onboarding and store delivery across five React + Vite web apps. Released as v1.0.0 and now in maintenance mode.",
+      "extra": [
+        "Major feature development has concluded; future updates are limited to bug fixes, security patches and documentation maintenance."
+      ],
       "features": [
         [
-          "Local discovery",
-          "Browse shops by city and distance, share photo reviews, reply to comments and see who liked a post first."
+          "Local discovery & community",
+          "Browse shops by city and distance, publish photo reviews, organize favorite folders, manage browsing history and report abusive content."
         ],
         [
-          "Flash vouchers",
-          "Lua checks stock and limits each customer to one order per voucher. Redis Streams queues orders after stock is reserved."
+          "In-store vouchers & flash sales",
+          "Lua atomically checks per-customer limits and reserves stock while Redis Streams queues orders. Supports dynamic redemption codes, cancellations and refunds."
         ],
         [
-          "Ordering",
-          "Use saved addresses across stores and keep a separate cart at each one. Customize dishes, build a meal, simulate payment and track delivery."
+          "Ordering & delivery",
+          "Share one account and address book across stores with per-store carts, delivery coupons, standalone rider fulfillment and refund appeals."
         ],
         [
-          "Store operations",
-          "Managers update menus, monitor stock and sales, and assign delivery and refund permissions. Canceled or rejected orders restore only the stock reserved."
+          "Two-stage onboarding & store ops",
+          "Listing approval and delivery approval are separated. Managers control menus, stock alerts, staff permissions, store rider dispatch and voucher redemption, with idempotent stock restoration."
         ],
         [
-          "Platform controls",
-          "Admins manage store accounts, enable delivery and audit activity across stores. MySQL views restrict merchants to their own data."
+          "Platform governance & analytics",
+          "Admins review onboarding and delivery requests, moderate content, resolve refund appeals, audit cross-store actions and export period-over-period CSV reports. MySQL views scope merchants to their own data."
         ]
       ],
-      "status": "",
+      "status": "Maintenance",
       "stack": [
         "Java",
         "Spring Boot",
@@ -260,7 +262,8 @@
         "Redisson",
         "WebSocket",
         "React",
-        "TypeScript"
+        "TypeScript",
+        "Vite"
       ],
       "links": [
         [

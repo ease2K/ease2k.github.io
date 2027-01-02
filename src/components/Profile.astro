@@ -37,8 +37,8 @@ const milestones = [
   [
     "ease2k-Life",
     t(
-      "整合点评和外卖系统，重点解决多商户数据隔离与库存一致性问题。",
-      "I combined the apps and now work on tenant isolation, inventory consistency and system design.",
+      "整合点评社区、商家入驻与门店配送五端应用，完成 v1.0.0 并转入维护模式，重点解决多商户隔离、库存一致性与履约闭环。",
+      "Built a five-app local commerce platform covering reviews, onboarding and store delivery; shipped v1.0.0 and entered maintenance mode with a focus on tenant isolation and inventory consistency.",
     ),
   ],
 ];
@@ -88,8 +88,8 @@ const milestones = [
               <a href={url(slugs[i])}>{p.name} ↗</a>
             </h3>
             <p>{i ? p.summary : t(
-              "多商户本地生活平台。顾客用同一账号探店、领券和点餐，商家按门店管理库存、订单和员工权限。",
-              "A local commerce platform with one account for reviews, vouchers and orders. Each store manages its own stock, orders and staff permissions.",
+              "多商户本地生活平台（v1.0.0，维护模式），包含点评、点餐 H5、商家后台、平台后台与骑手端五端应用。支持分步入驻审批、到店券核销、本店骑手配送与退款申诉。",
+              "A five-app multi-store local commerce platform (v1.0.0, maintenance mode) covering reviews, mobile ordering, merchant console, platform console and rider delivery, with two-stage onboarding, voucher redemption and refund appeals.",
             )}</p>
             <p>
               {i
@@ -98,8 +98,8 @@ const milestones = [
                     "Kept list, detail and search visibility consistent with a shared public snapshot. Maintained builds and tests in GitHub Actions.",
                   )
                 : t(
-                    "通过 MySQL 视图隔离门店数据，下单时按商品类型和编号顺序加锁扣减库存。使用 Redis Lua 预扣券库存，通过 Redis Streams 异步创建券单。",
-                    "Isolated stores with MySQL views and locked inventory rows in a consistent order at checkout. Reserved vouchers with Redis Lua and created voucher orders asynchronously via Redis Streams.",
+                    "通过 MySQL 视图隔离门店数据，下单与取消按一致顺序加锁并幂等回补库存；用 Redis Lua + Streams 处理秒杀预扣，结合异步 Outbox 表与平台经营分析报表完善闭环。",
+                    "Isolated stores with MySQL views, locked inventory rows in a consistent order with idempotent cancellation recovery, reserved flash vouchers via Redis Lua + Streams, and added async outbox delivery and platform analytics.",
                   )}
             </p>
           </div>

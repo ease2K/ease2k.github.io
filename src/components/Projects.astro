@@ -9,31 +9,31 @@ const current = copy.projects[index];
 const detail = [
   [
     [
-      t("从两个系统到一个账号", "One account across two systems"),
+      t("五端应用与统一后端", "Five web apps, one backend"),
       t(
-        "点评网站、点餐 H5 和管理后台使用同一个 Spring Boot 进程。点评和外卖分别管理 MySQL 数据源，每个模块只提交自己的本地事务。",
-        "The review site, ordering app and admin console use one Spring Boot process. Reviews and delivery have separate MySQL data sources and local transactions.",
+        "点评网站、点餐 H5、商家后台、平台后台与骑手端统一采用 React 19 + Vite 8，共享同一个 Spring Boot 进程。点评和外卖分别管理 MySQL 数据源与本地事务，并通过异步 Outbox 表和共享 Redis 协作。",
+        "The review site, mobile ordering, merchant console, platform console and rider app all run on React 19 + Vite 8 against one Spring Boot process. Review and Takeout keep separate MySQL data sources and local transactions, coordinating through async outbox tables and shared Redis.",
       ),
     ],
     [
-      t("门店数据隔离", "Store-level data isolation"),
+      t("分步入驻与门店隔离", "Two-stage onboarding and store isolation"),
       t(
-        "服务端把当前门店绑定到数据库连接，MySQL 视图限制读写范围。平台管理员的跨店操作另记审计日志。",
-        "The server binds the store context to the database connection. MySQL views constrain reads and writes. Platform operations across stores have an audit trail.",
+        "商铺入驻审核与外卖开通审核分离，商家通过商铺审核后可用同一账号按需申请外卖。服务端把当前门店绑定到数据库连接，MySQL 视图限制读写范围，平台跨店操作另记审计日志。",
+        "Shop listing approval and delivery approval are separate steps using the same merchant account. The server binds the store context to the database connection, MySQL views constrain reads and writes, and cross-store platform operations are audited.",
       ),
     ],
     [
-      t("优惠券库存预留", "Voucher reservations"),
+      t("优惠券秒杀与到店核销", "Flash vouchers and in-store redemption"),
       t(
-        "Lua 在一次操作内检查资格和库存并预扣。Redis Streams 把预留结果交给消费者创建订单。预留成功与订单写入是两个阶段。",
-        "A Lua script checks eligibility and stock and reserves a voucher atomically. A Redis Streams consumer then creates the order. The reservation and the database write are separate steps.",
+        "Lua 在一次操作内检查限购与库存并预扣，Redis Streams 交给消费者异步创建券单。到店券支持动态核销码、商家核销与取消退款；外卖满减券在结算锁券、支付核销并在取消时返券。",
+        "A Lua script checks eligibility and reserves stock atomically while Redis Streams creates voucher orders asynchronously. In-store vouchers support dynamic redemption codes, cancellations and refunds, while delivery coupons lock at checkout, redeem on payment and return on eligible cancellations.",
       ),
     ],
     [
-      t("订单取消与库存回补", "Cancellations and stock restoration"),
+      t("本店骑手配送、库存回补与申诉", "Store delivery, stock recovery and appeals"),
       t(
-        "外卖满减券在结算时锁定，支付后核销。订单取消、商家拒单或超时未支付时返券，商品库存按实际预留量回补。",
-        "Checkout locks the delivery coupon and payment redeems it. Cancellation, rejection or a payment timeout returns the coupon. Inventory is restored according to the actual reservation.",
+        "店长配置员工配送范围与接单上限，骑手通过独立骑手端接单、取餐和送达。订单取消或拒单时按实际预留量幂等回补库存，退款被拒时支持发起平台申诉。",
+        "Managers configure store riders with delivery areas and order limits, and riders accept, pick up and complete orders in the standalone rider app. Canceled or rejected orders restore reserved inventory idempotently, and rejected refunds can be appealed to the platform.",
       ),
     ],
   ],
@@ -96,7 +96,7 @@ const flows = [
   <>
     <h1>{name("projects")}</h1>
     <div class="filters" role="group" aria-label={t("项目状态", "Project status")}>
-      {[t("全部", "All"), t("持续开发", "Active"), t("历史项目", "Archive")].map((label, i) => (
+      {[t("全部", "All"), t("主要项目", "Main"), t("历史项目", "Archive")].map((label, i) => (
         <button data-filter={i} aria-pressed={i === 0}>
           {label}
         </button>
@@ -108,11 +108,13 @@ const flows = [
           <h2>
             <a href={url(slugs[i])}>{p.name} →</a>
             <small>
-              {i < 2
-                ? t("持续开发", "Active")
-                : i === 2
-                  ? t("已停更", "Retired")
-                  : t("仅维护", "Maintenance")}
+              {i === 0
+                ? t("维护模式", "Maintenance")
+                : i === 1
+                  ? t("持续开发", "Active")
+                  : i === 2
+                    ? t("已停更", "Retired")
+                    : t("仅维护", "Maintenance")}
             </small>
           </h2>
           <p>{p.summary}</p>
@@ -156,11 +158,12 @@ const flows = [
       {index === 0 ? (
         <figure class="architecture">
           <div>
-            {(cn ? ["点评网站", "点餐 H5", "管理后台"] : ["Review web", "Ordering H5", "Admin"]).map(
-              (text) => (
-                <b>{text}</b>
-              ),
-            )}
+            {(cn
+              ? ["点评网站", "点餐 H5", "商家后台", "平台后台", "骑手端"]
+              : ["Review web", "Ordering H5", "Merchant", "Platform", "Rider"]
+            ).map((text) => (
+              <b>{text}</b>
+            ))}
           </div>
           <strong>LifeApplication · Spring Boot</strong>
           <div>
